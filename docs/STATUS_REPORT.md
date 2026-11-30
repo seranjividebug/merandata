@@ -73,7 +73,7 @@ Everything stays on the home page (no new pages). Heights at 1440 px, before and
 
 Section padding is 64 px (40 px on phones) and the heading block margin is 28 px. About is now two columns (statement, copy and "Let's Talk" on the left, the three principles as a short list on the right). Solutions is one row of three compact cards (the Talend frameworks are behind "+ more"). The Industries cards are about 370 px tall and the text is in the page once. The menu is Home, Services, Industries, Solutions, About (header, mobile menu and footer) and scrolls to `/#industries`, `/#solutions` and `/#about`. The heights above are from 25 Nov; the About section was redesigned on 26 Nov (light Venn diagram, about 700 px at 1440 px) and Solutions is about 790 px. The Qlik logo was removed on 25 Nov and restored on 26 Nov at Sri's request (hero banner 3, accelerator and case-study tiles, contact page picture); `npm run verify` (CLAIM G) checks it is on hero banner 3 only. DRAFT: Sri to review.
 
-## 1e. Changes 26 to 27 November 2026
+## 1e. Changes 26 to 30 November 2026
 
 DRAFT: new wording and pictures are for Sri to review. Technical results are in `docs/TEST_REPORT.md`.
 
@@ -82,7 +82,8 @@ DRAFT: new wording and pictures are for Sri to review. Technical results are in 
 | Home page | About redesigned (light section, Venn diagram of the three principles); sections are now Hero, Services, Industries, Solutions, About; the closing call-to-action band was removed (27 Nov). | `npm run verify` (CLAIM G), `qa:layout` |
 | Service pages | Hero backgrounds for Consulting & Delivery and Data Engineering & Analytics (AI Solutions still has the icon). The "Key capabilities" section is now a row of illustrated cards (3 per row on desktop, 2 on tablets, a swipeable row on phones); hovering or tapping a card opens its details; the call-to-action band at the bottom is white. All capability text is in the page HTML. | `npm run verify` (CLAIM F), `qa:interactions`, `qa:a11y`, `qa:layout` |
 | Section links | Links to Industries, Solutions and About (and the Qlik capabilities) now land in the same place every time. Cause: those sections rendered lazily and changed height while the page scrolled. They now render in full, links do one smooth scroll, the menu highlight is set when the scroll ends, and the floating "Talk to an Expert" button no longer flickers. | `npm run qa:anchors` (10 random clicks at 1920, 1440 and 390 px) |
-| Audit | Security, code and accessibility audit with fixes (31 findings plus 3 found by running the site). | `docs/TEST_REPORT.md`, `qa:a11y`, `qa:interactions` |
+| Audit | Security, code and accessibility audit with fixes: 39 findings, 36 fixed, 2 partly fixed, 1 accepted by design. | `docs/TEST_REPORT.md`, `qa:a11y`, `qa:interactions` |
+| Live-site test (30 Nov) | The live site was tested in Chrome, Edge, Firefox and WebKit on 19 desktop, tablet and phone setups: all pages load, all tests that could run pass (296 of 296), the live site has the new header on every page. Two small bugs to fix in code (a console message in Safari from the report-only security header, and the floating button briefly covering some links) and one hosting item (Hostinger's "Checking your browser" page shown to automated Chrome, which also blocks Lighthouse on the live site). | `docs/LIVE_BROWSER_TEST_REPORT.md` |
 
 ## 2. Lighthouse mobile scores
 
