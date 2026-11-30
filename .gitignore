@@ -31,3 +31,7 @@ meridanta-data/
 
 # Release zips (build artifacts)
 release/
+
+# Cross-browser test output (screenshots and raw results; the report is docs/BROWSER_TEST_REPORT.md)
+docs/screenshots/
+docs/cross-results/
