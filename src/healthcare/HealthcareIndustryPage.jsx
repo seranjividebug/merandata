@@ -6,13 +6,13 @@ import { HC_PATH, showProvenOutcomes } from "../data/healthcare";
 import { IMG_DIR } from "../data/healthcare";
 import { IMAGES } from "./images";
 import { commonMotion, useScrollMotion } from "./kit";
-import { storyMotion } from "./motionStory";
+import { problemMotion, storyMotion } from "./motionStory";
 import { CtaBand, DataStory, Engagement, HcTeaser, IndustryHero, LeadersTabs, ProblemBand, ProvenOutcomes, Trust } from "./sections";
 import "./healthcare.css";
 
 export default function HealthcareIndustryPage() {
   const root = useRef(null);
-  useScrollMotion(root, (gsap, ST, mm, el) => { commonMotion(gsap, ST, mm, el); storyMotion(gsap, ST, mm, el); });
+  useScrollMotion(root, (gsap, ST, mm, el) => { commonMotion(gsap, ST, mm, el); problemMotion(gsap, ST, mm, el); storyMotion(gsap, ST, mm, el); });
   const w = IMAGES.hero.widths;
   const set = (ext) => w.map((x) => `${IMG_DIR}hero-${x}.${ext} ${x}w`).join(", ");
   return (

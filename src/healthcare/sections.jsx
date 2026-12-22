@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import AnimatedButton from "../components/AnimatedButton";
 import { useSectionLink } from "../nav";
 import { CTA, ENGAGEMENT, HERO, HC_INSIGHTS_PATH, LEADERS, OUTCOMES, PROBLEM, STORY, TEASER, TRUST } from "../data/healthcare";
+import { CARD_VISUALS, HandoffNode } from "./problemVisuals";
 import { Photo } from "./kit";
 import { IMAGES } from "./images";
 import { Dashboard, FlowDiagram, HeroCard, PlatformPanel } from "./visuals";
@@ -48,16 +49,42 @@ export function IndustryHero() {
 /* 2 PROBLEM */
 export function ProblemBand() {
   return (
-    <section className="hc-dark hc-problem" aria-labelledby="hc-problem-h">
-      <div className="hc-problem-photo" aria-hidden="true"><Photo name="pharmacy" widths={IMAGES.pharmacy.widths} ratio={IMAGES.pharmacy.ratio} sizes="(min-width:1024px) 50vw, 100vw" style={{ objectPosition: IMAGES.pharmacy.focal }} /></div>
-      <div className="wrap">
-        <p className="hc-eyebrow on-dark">The problem</p>
-        <h2 id="hc-problem-h" className="hc-problem-title">{PROBLEM.title}</h2>
-        <ol className="hc-statements">
-          {PROBLEM.statements.map((s, i) => (
-            <li key={s} data-statement><span className="hc-statement-n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span><p>{s}</p></li>
-          ))}
-        </ol>
+    <section className="hc-dark hc-problem" aria-labelledby="hc-problem-h" data-problem>
+      <div className="hc-prob-pin">
+        <div className="hc-problem-photo" aria-hidden="true"><Photo name="pharmacy" widths={IMAGES.pharmacy.widths} ratio={IMAGES.pharmacy.ratio} sizes="(min-width:1024px) 50vw, 100vw" style={{ objectPosition: IMAGES.pharmacy.focal }} /></div>
+        <div className="wrap hc-prob-grid">
+          <div className="hc-prob-left">
+            <p className="hc-eyebrow on-dark">The problem</p>
+            <h2 id="hc-problem-h" className="hc-problem-title">{PROBLEM.title}</h2>
+            <p className="hc-prob-support">{PROBLEM.support}</p>
+            <div className="hc-prob-progress" aria-hidden="true">
+              <span className="hc-prob-count"><b data-prob-now>01</b> / {String(PROBLEM.statements.length).padStart(2, "0")}</span>
+              <span className="hc-prob-bar"><i data-prob-bar /></span>
+            </div>
+          </div>
+          <div className="hc-prob-right">
+            <ol className="hc-prob-cards" data-prob-cards aria-label="Four reporting problems, scroll sideways" tabIndex={0}>
+              {PROBLEM.statements.map((s, i) => {
+                const Visual = CARD_VISUALS[i];
+                return (
+                  <li key={s} className="hc-pcard" data-pcard>
+                    <span className="hc-pcard-n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                    <p>{s}</p>
+                    <div className="hc-pcard-viz"><Visual /></div>
+                    <span className="hc-pcard-dim" aria-hidden="true" />
+                  </li>
+                );
+              })}
+            </ol>
+            <div className="hc-prob-dots" aria-hidden="true">
+              {PROBLEM.statements.map((s, i) => <span key={s} data-prob-dot className={i === 0 ? "is-on" : undefined} />)}
+            </div>
+            <div className="hc-prob-end" data-prob-end>
+              <HandoffNode />
+              <p>{PROBLEM.handoff}</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

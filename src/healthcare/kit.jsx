@@ -88,7 +88,7 @@ export function useScrollMotion(rootRef, setup) {
   }, []);
 }
 
-/** The animations shared by both pages: section reveals, hero zoom and parallax, the four problem statements. */
+/** The animations shared by both pages: section reveals, hero zoom and parallax. */
 export function commonMotion(gsap, ScrollTrigger, mm, root) {
   const q = (s) => gsap.utils.toArray(s, root);
   mm.add("(min-width: 900px) and (hover: hover)", () => {
@@ -101,9 +101,5 @@ export function commonMotion(gsap, ScrollTrigger, mm, root) {
       gsap.fromTo(el, { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%", once: true } });
     });
     q(".viz").forEach((v) => ScrollTrigger.create({ trigger: v, start: "top 92%", once: true, onEnter: () => v.classList.add("is-in") }));
-    q("[data-statement]").forEach((el, i) => {
-      gsap.fromTo(el, { opacity: 0.14, y: 36 }, { opacity: 1, y: 0, ease: "none", scrollTrigger: { trigger: el, start: "top 82%", end: "top 48%", scrub: true } });
-      el.dataset.i = i;
-    });
   });
 }

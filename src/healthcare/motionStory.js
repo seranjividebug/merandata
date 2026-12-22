@@ -1,6 +1,84 @@
 // Scroll-driven parts: the pinned five-stage story (page 1) and the active stage of the delivery stepper (page 2).
 // Everything is plain content in the HTML; these only add classes and animate transform/opacity through CSS.
 
+/**
+ * "The problem": on desktop the section is pinned and four cards stack up one by one (each new card slides up over the last,
+ * which scales down and dims), then the four small visuals pull together into one node. Under 1024px (or with touch) the
+ * cards are a swipe rail (CSS scroll-snap); here we only play each card's visual when it comes into view and track the dots.
+ * Only transform and opacity are animated. Reduced motion never gets here: the cards stay a static grid in their final state.
+ */
+export function problemMotion(gsap, ScrollTrigger, mm, root) {
+  const sec = root.querySelector("[data-problem]");
+  if (!sec) return;
+  const cards = gsap.utils.toArray("[data-pcard]", sec);
+  const dims = cards.map((c) => c.querySelector(".hc-pcard-dim"));
+  const play = (c) => c.classList.add("is-play");
+
+  mm.add("(min-width: 1024px) and (hover: hover)", () => {
+    const pin = sec.querySelector(".hc-prob-pin");
+    const end = sec.querySelector("[data-prob-end]");
+    const nodes = gsap.utils.toArray(".hn", end);
+    const bar = sec.querySelector("[data-prob-bar]");
+    const now = sec.querySelector("[data-prob-now]");
+    const L = 1.2; // timeline units between two cards
+    sec.classList.add("is-stack");
+    gsap.set(cards.slice(1), { yPercent: 112, opacity: 0 });
+    gsap.set(end, { opacity: 0 });
+    gsap.set(end.querySelectorAll(".ln-h,.core"), { opacity: 0 });
+    gsap.set(end.querySelector("p"), { opacity: 0, y: 14 });
+    const first = ScrollTrigger.create({ trigger: sec, start: "top 70%", once: true, onEnter: () => play(cards[0]) });
+    const tl = gsap.timeline({ defaults: { ease: "power2.out" } });
+    for (let i = 1; i < cards.length; i++) {
+      const t = L * i - 0.8;
+      tl.to(cards[i], { yPercent: 0, duration: 0.8 }, t);
+      tl.to(cards[i], { opacity: 1, duration: 0.2, ease: "none" }, t);
+      for (let j = 0; j < i; j++) {
+        const d = i - j;
+        tl.to(cards[j], { y: -22 * d, scale: 1 - 0.05 * d, duration: 0.8 }, t);
+        tl.to(dims[j], { opacity: Math.min(0.62, 0.24 * d), duration: 0.8, ease: "none" }, t);
+      }
+      tl.call(play, [cards[i]], t + 0.5);
+    }
+    const H = L * (cards.length - 1) + 0.5;
+    tl.to(cards, { opacity: 0, duration: 0.5, ease: "none" }, H);
+    tl.to(end, { opacity: 1, duration: 0.4, ease: "none" }, H + 0.1);
+    nodes.forEach((n) => tl.fromTo(n, { x: Number(n.dataset.sx), y: Number(n.dataset.sy) }, { x: 0, y: 0, duration: 1, ease: "power2.inOut" }, H + 0.1));
+    tl.to(end.querySelectorAll(".ln-h,.core"), { opacity: 1, duration: 0.5, ease: "none" }, H + 0.8);
+    tl.to(end.querySelector("p"), { opacity: 1, y: 0, duration: 0.6 }, H + 1);
+    tl.to({}, { duration: 0.5 }); // hold the finished picture for a beat
+    tl.fromTo(bar, { scaleX: 0.04 }, { scaleX: 1, duration: tl.duration(), ease: "none" }, 0);
+    let shown = 0;
+    const st = ScrollTrigger.create({
+      trigger: sec, start: "top top+=80", end: () => "+=" + Math.round(window.innerHeight * 3.8), pin, anticipatePin: 1, scrub: 0.5, animation: tl, invalidateOnRefresh: true,
+      onUpdate: () => {
+        const t = tl.time();
+        const idx = Math.min(cards.length - 1, Math.max(0, Math.floor((t + 0.5) / L)));
+        if (idx !== shown) { shown = idx; if (now) now.textContent = String(idx + 1).padStart(2, "0"); }
+      },
+    });
+    return () => {
+      st.kill(); first.kill(); tl.kill();
+      sec.classList.remove("is-stack");
+      gsap.set([...cards, ...dims, end, ...nodes, bar, ...end.querySelectorAll(".ln-h,.core,p")], { clearProps: "all" });
+      if (now) now.textContent = "01";
+    };
+  });
+
+  mm.add("(max-width: 1023px), (hover: none)", () => {
+    const dots = gsap.utils.toArray("[data-prob-dot]", sec);
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        play(en.target);
+        const i = cards.indexOf(en.target);
+        dots.forEach((d, k) => d.classList.toggle("is-on", k === i));
+      });
+    }, { threshold: 0.6 });
+    cards.forEach((c) => io.observe(c));
+    return () => io.disconnect();
+  });
+}
+
 /** Pinned story: the section is held for ~4 screens while the stages light up one by one. Desktop with a mouse only. */
 export function storyMotion(gsap, ScrollTrigger, mm, root) {
   const sec = root.querySelector("[data-story]");

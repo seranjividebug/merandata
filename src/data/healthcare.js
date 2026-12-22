@@ -42,6 +42,8 @@ export const HERO = {
 /** FQHC current-state slide, written generically. */
 export const PROBLEM = {
   title: "Why healthcare reporting stalls",
+  support: "Four gaps that keep leaders from one trusted view.",
+  handoff: "There's a better way to see it all.",
   statements: [
     "Data sits in separate EHR, pharmacy and finance systems.",
     "Reporting depends on manual effort and a few experts.",

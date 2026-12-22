@@ -51,13 +51,89 @@
 .hc-hero-card,.hc-hero-panel{justify-self:end;width:100%;max-width:440px;filter:drop-shadow(0 30px 50px color-mix(in srgb,var(--navy) 45%,transparent))}
 
 /* PROBLEM */
-.hc-problem-title{font-size:clamp(20px,2vw,26px);font-weight:700;color:var(--on-night-mut);letter-spacing:0;margin-top:10px}
-.hc-statements{margin-top:clamp(28px,5vw,64px);display:grid;gap:clamp(18px,3vw,36px)}
-.hc-statements li{display:grid;grid-template-columns:auto 1fr;gap:clamp(14px,3vw,36px);align-items:baseline;padding-top:clamp(18px,3vw,32px);border-top:1px solid var(--navy-line)}
-.hc-statements p{font-size:clamp(26px,4.6vw,60px);line-height:1.08;letter-spacing:-.03em;font-weight:800;max-width:22ch;color:#fff}
-.hc-statement-n{font-size:14px;font-weight:700;letter-spacing:.14em;color:var(--hc)}
 
-.hc-problem{overflow:hidden;isolation:isolate}
+/* PROBLEM: four cards that stack on scroll (desktop), a swipe rail (touch / narrow), a static grid (reduced motion) */
+.hc-problem{padding:0;overflow:hidden}
+.hc-prob-pin{position:relative;overflow:hidden;isolation:isolate;background:var(--night);padding:var(--band) 0}
+.hc-prob-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,4vw,48px)}
+.hc-prob-grid>*{min-width:0}
+.hc .hc-problem-title{font-size:clamp(30px,3.4vw,48px);color:#fff;margin-top:12px}
+.hc-prob-support{font-size:clamp(16px,1.4vw,18px);color:var(--on-night-mut);margin-top:14px;max-width:38ch}
+.hc-prob-progress{display:none}
+.hc-prob-count{display:block;font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--on-night-mut)}
+.hc-prob-count b{color:#fff;font-weight:800}
+.hc-prob-bar{display:block;height:3px;border-radius:2px;background:var(--navy-line);margin-top:12px;max-width:260px;overflow:hidden}
+.hc-prob-bar i{display:block;height:100%;background:var(--hc);transform-origin:left;transform:scaleX(.04)}
+.hc-prob-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.hc-pcard{position:relative;display:flex;flex-direction:column;gap:12px;background:var(--navy-2);border:1px solid var(--navy-line);border-radius:20px;padding:28px 30px 22px;min-height:300px;overflow:hidden;box-shadow:0 24px 48px -24px color-mix(in srgb,var(--navy) 90%,transparent)}
+.hc-pcard-n{font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--hc)}
+.hc-pcard p{font-size:clamp(22px,2.3vw,34px);line-height:1.14;letter-spacing:-.022em;font-weight:800;color:#fff;max-width:20ch}
+.hc-pcard-viz{margin-top:auto;height:150px}
+.hc-pcard-dim{position:absolute;inset:0;border-radius:inherit;background:var(--navy);opacity:0;pointer-events:none}
+.hc-prob-dots{display:none;justify-content:center;gap:8px;margin-top:14px}
+.hc-prob-dots span{width:8px;height:8px;border-radius:999px;background:var(--navy-line);transition:width .3s ease,background .3s ease}
+.hc-prob-dots span.is-on{width:26px;background:var(--hc)}
+.hc-prob-end{display:grid;justify-items:center;text-align:center;gap:6px;margin-top:clamp(28px,4vw,48px)}
+.hc-prob-end .pv-hand{width:min(320px,80%);height:auto}
+.hc-prob-end p{font-size:clamp(22px,2.3vw,34px);line-height:1.14;letter-spacing:-.022em;font-weight:800;color:#fff}
+@media (max-width:699px){.hc-prob-cards{grid-template-columns:1fr}}
+
+/* desktop: pinned stack */
+.hc-problem.is-stack .hc-prob-pin{min-height:calc(100svh - 80px);display:flex;align-items:center;padding:40px 0}
+.is-stack .hc-prob-grid{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,5vw,80px);align-items:center;width:100%}
+.is-stack .hc-prob-progress{display:block;margin-top:clamp(28px,5vh,56px)}
+.is-stack .hc-prob-right{position:relative;height:440px}
+.is-stack .hc-prob-cards{position:absolute;right:0;top:70px;width:min(560px,100%);height:360px;display:block}
+.is-stack .hc-pcard{position:absolute;inset:0;min-height:0;transform-origin:50% 0;will-change:transform}
+.is-stack .hc-prob-end{position:absolute;right:0;top:70px;width:min(560px,100%);height:360px;align-content:center;margin:0}
+
+/* touch and narrow: swipe rail */
+@media (max-width:1023px) and (prefers-reduced-motion:no-preference){
+  .hc-prob-cards{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;margin-inline:calc(var(--pad) * -1);padding:4px var(--pad) 14px;scroll-padding-inline:var(--pad);scrollbar-width:none}
+  .hc-prob-cards::-webkit-scrollbar{display:none}
+  .hc-pcard{flex:0 0 min(84%,400px);scroll-snap-align:start;min-height:340px}
+  .hc-prob-dots{display:flex}
+}
+
+/* the little visuals: final state by default; under .is-motion they play once when the card gets .is-play */
+.pv{display:block;width:100%;height:100%;overflow:visible}
+.pv .a{fill:var(--hc)}
+.pv .am{fill:color-mix(in srgb,var(--hc) 38%,transparent)}
+.pv .as{stroke:var(--hc);fill:none;stroke-width:2.4;stroke-linecap:round}
+.pv .b{fill:color-mix(in srgb,#fff 7%,transparent);stroke:var(--navy-line)}
+.pv .b2{fill:none;stroke:var(--hc);stroke-width:2.4}
+.pv .b3{fill:color-mix(in srgb,#fff 11%,transparent);stroke:var(--navy-line)}
+.pv .hole{fill:var(--navy-2)}
+.pv-systems .blk{transform:translate(var(--dx),var(--dy));transition:transform 1.6s cubic-bezier(.3,.7,.2,1) .15s}
+.pv-systems .dash{stroke:var(--hc);stroke-width:2;stroke-dasharray:5 7;fill:none;opacity:.6;transition:opacity .8s ease 1s}
+.pv-systems .cut{stroke:var(--rose);stroke-width:2.4;stroke-linecap:round;fill:none;transition:opacity .6s ease 1.5s}
+.pv-manual .cell{fill:none;stroke:var(--navy-line)}
+.pv-manual .cell.on{fill:var(--hc);stroke:none;opacity:.8;transition:opacity .5s ease calc(var(--i) * .28s + .3s)}
+.pv-manual .hand{transform:rotate(120deg)}
+.pv-loc .drop{transition:transform .8s cubic-bezier(.3,1.4,.5,1) calc(var(--i) * .25s),opacity .5s ease calc(var(--i) * .25s)}
+.pv-loc .chart{transition:opacity .6s ease calc(.5s + var(--i) * .25s)}
+.pv-loc .bar{transform-box:fill-box;transform-origin:50% 100%;transition:transform .7s ease calc(.8s + var(--j) * .1s)}
+.pv-loc .ln{transition:opacity .6s ease 1s}
+.pv-dead .bar-h{fill:color-mix(in srgb,var(--hc) 30%,transparent)}
+.pv-dead .day{fill:color-mix(in srgb,#fff 16%,transparent);transition:opacity .4s ease calc(var(--i) * .16s + .2s)}
+.pv-dead .day.past{opacity:.22}
+.pv-dead .day.due{fill:var(--rose)}
+.pv-dead .sheet{transition:transform .5s ease calc(var(--i) * .35s + .2s),opacity .4s ease calc(var(--i) * .35s + .2s)}
+.pv-hand .ln-h{stroke:var(--hc);stroke-width:2;fill:none;opacity:.75}
+.pv-hand .halo{fill:color-mix(in srgb,var(--plum-2) 30%,transparent)}
+.pv-hand .core-c{fill:var(--plum-2)}
+.pv-hand .core-i{fill:#fff}
+.is-motion .hc-pcard:not(.is-play) .pv-systems .blk{transform:none}
+.is-motion .hc-pcard:not(.is-play) .pv-systems .dash,.is-motion .hc-pcard:not(.is-play) .pv-systems .cut{opacity:0}
+.is-motion .hc-pcard:not(.is-play) .pv-manual .cell.on{opacity:0}
+.is-motion .hc-pcard:not(.is-play) .pv-manual .hand{transform:none}
+.is-motion .hc-pcard.is-play .pv-manual .hand{animation:pv-tick 5.5s cubic-bezier(.4,0,.2,1) 1 both}
+@keyframes pv-tick{from{transform:rotate(0)}to{transform:rotate(480deg)}}
+.is-motion .hc-pcard:not(.is-play) .pv-loc .drop{transform:translateY(-22px);opacity:0}
+.is-motion .hc-pcard:not(.is-play) .pv-loc .chart,.is-motion .hc-pcard:not(.is-play) .pv-loc .ln{opacity:0}
+.is-motion .hc-pcard:not(.is-play) .pv-loc .bar{transform:scaleY(0)}
+.is-motion .hc-pcard:not(.is-play) .pv-dead .day.past{opacity:1}
+.is-motion .hc-pcard:not(.is-play) .pv-dead .sheet{transform:translateY(16px);opacity:0}
 .hc-problem-photo{position:absolute;inset:0 0 0 45%;z-index:-1;opacity:.28;-webkit-mask-image:linear-gradient(90deg,transparent,var(--navy) 60%);mask-image:linear-gradient(90deg,transparent,var(--navy) 60%)}
 .hc-problem-photo{overflow:hidden;contain:layout paint}.hc-problem-photo picture{position:absolute;inset:0;display:block}.hc-problem-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 @media (max-width:699px){.hc-problem-photo{inset:0;opacity:.16}}
@@ -248,7 +324,6 @@
   .hc-hero h1,.hc-hero h1.hc-h1-md{font-size:clamp(28px,7.2vw,32px)}
   .hc-sub{font-size:15px;margin-top:10px}
   .hc-hero-card,.hc-hero-panel{max-width:340px}
-  .hc-statements li{grid-template-columns:1fr;gap:6px}
   .hc-story-viz{display:none}
   .hc-timeline{grid-template-columns:1fr;border-left:2px solid var(--line);padding:0 0 0 22px}
   .hc-trust{grid-template-columns:1fr;gap:28px}
