@@ -6,6 +6,7 @@ import { useSectionLink } from "../nav";
 import { CTA, ENGAGEMENT, HERO, HC_INSIGHTS_PATH, LEADERS, OUTCOMES, PROBLEM, STORY, TEASER, TRUST } from "../data/healthcare";
 import { CARD_VISUALS, HandoffNode } from "./problemVisuals";
 import { Photo } from "./kit";
+import CaseReel from "./caseReel";
 import { IMAGES } from "./images";
 import { Dashboard, HeroCard } from "./visuals";
 import { HC } from "../data/healthcare";
@@ -143,56 +144,8 @@ export function HcTeaser() {
   );
 }
 
-/* 6 PROVEN OUTCOMES (behind a flag; also used on the HC Insights page) */
-export function ProvenOutcomes() {
-  const [open, setOpen] = useState(null);
-  const dlg = useRef(null);
-  const last = useRef(null);
-  const c = open === null ? null : OUTCOMES.cases[open];
-  useEffect(() => {
-    const d = dlg.current;
-    if (!d) return;
-    if (c && !d.open) d.showModal();
-    if (!c && d.open) d.close();
-  }, [c]);
-  const close = () => { setOpen(null); last.current?.focus(); };
-  return (
-    <section className="hc-light hc-mist" aria-labelledby="hc-out-h">
-      <div className="wrap"><Head2 id="hc-out-h" eyebrow="Case studies" title={OUTCOMES.title} intro={OUTCOMES.intro} /></div>
-      <ul className="hc-snap" aria-label="Case studies, scroll sideways" tabIndex={0}>
-        {OUTCOMES.cases.map((k, i) => (
-          <li key={k.id}>
-            <article className="hc-case">
-              <p className="hc-case-client">{k.client}</p>
-              <h3>{k.title}</h3>
-              <dl>
-                <dt>Challenge</dt><dd>{k.challenge}</dd>
-                <dt>What we built</dt><dd>{k.built}</dd>
-                <dt>Result</dt><dd>{k.result}</dd>
-              </dl>
-              <ul className="hc-chips light">{k.tech.map((t) => <li key={t}>{t}</li>)}</ul>
-              <button type="button" className="hc-more" onClick={(e) => { last.current = e.currentTarget; setOpen(i); }} aria-label={`Open details: ${k.title}`}>Details <span aria-hidden="true">→</span></button>
-            </article>
-          </li>
-        ))}
-      </ul>
-      <dialog ref={dlg} className="hc-drawer" aria-labelledby="hc-drawer-h" onClose={() => setOpen(null)} onClick={(e) => { if (e.target === dlg.current) close(); }}>
-        {c && (
-          <div className="hc-drawer-in">
-            <button type="button" className="hc-x" onClick={close} aria-label="Close details">×</button>
-            <p className="hc-case-client">{c.client}</p>
-            <h3 id="hc-drawer-h">{c.title}</h3>
-            {c.figures && <ul className="hc-figs">{c.figures.map((f) => <li key={f.label}><strong>{f.value}</strong><span>{f.label}</span></li>)}</ul>}
-            <h4>Challenge</h4><p>{c.challenge}</p>
-            <h4>What we built</h4><p>{c.built}</p>
-            <h4>Result</h4><p>{c.result}</p>
-            <ul className="hc-chips light">{c.tech.map((t) => <li key={t}>{t}</li>)}</ul>
-          </div>
-        )}
-      </dialog>
-    </section>
-  );
-}
+/* 6 PROVEN OUTCOMES: the case reel (behind a flag; also used on the HC Insights page) */
+export function ProvenOutcomes() { return <CaseReel />; }
 
 /* 7 HOW WE WORK */
 export function Engagement() {
