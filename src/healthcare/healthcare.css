@@ -1,5 +1,5 @@
 /* Healthcare pages. Brand tokens come from styles.css; the clinical teal is added here. */
-.hc{--hc:var(--plum-2);--hc-ink:var(--plum);--night:var(--navy);--night-2:var(--navy-2);--on-night:#fff;--on-night-mut:color-mix(in srgb,#fff 78%,transparent);--wrap:1240px;--pad:clamp(20px,5vw,56px);--band:clamp(64px,9vw,120px)}
+.hc{--hc-head:81px;--fit:calc(100svh - var(--hc-head));--hc:var(--plum-2);--hc-ink:var(--plum);--night:var(--navy);--night-2:var(--navy-2);--on-night:#fff;--on-night-mut:color-mix(in srgb,#fff 78%,transparent);--wrap:1240px;--pad:clamp(20px,5vw,56px);--band:clamp(64px,9vw,120px)}
 .hc *{box-sizing:border-box}
 .hc .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
 .hc :where(h1,h2,h3,h4){font-family:var(--font);margin:0;letter-spacing:-.025em;line-height:1.08;font-weight:800}
@@ -82,7 +82,7 @@
 @media (max-width:699px){.hc-prob-cards{grid-template-columns:1fr}}
 
 /* desktop: pinned stack */
-.hc-problem.is-stack .hc-prob-pin{min-height:calc(100svh - 80px);display:flex;align-items:center;padding:40px 0}
+.hc-problem.is-stack .hc-prob-pin{min-height:var(--fit);display:flex;align-items:center;padding:40px 0}
 .is-stack .hc-prob-grid{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,5vw,80px);align-items:center;width:100%}
 .is-stack .hc-prob-progress{display:block;margin-top:clamp(28px,5vh,56px)}
 .is-stack .hc-prob-right{position:relative;height:440px}
@@ -239,7 +239,7 @@
 .hc3d-rail,.hc3d-shade{display:none}
 .hc3d-pin .sr{position:absolute}
 
-.hc3d.is-pinned3d .hc3d-pin{height:calc(100svh - 80px);min-height:540px;padding:0}
+.hc3d.is-pinned3d .hc3d-pin{height:var(--fit);padding:0}
 .is-pinned3d .hc3d-stage{display:block;position:absolute;inset:0;z-index:0}
 .is-pinned3d .hc3d-posters,.is-pinned3d .hc3d-canvas{position:absolute;inset:0}
 .is-pinned3d .hc3d-canvas canvas{display:block;width:100%;height:100%}
@@ -561,4 +561,191 @@
   .cv-in,.cv-bar,.cv-band,.band-t,.cv-fill,.cv-mark,.cv-pulse,.cv-scan{animation:none!important;opacity:1;transform:none}
   .cv-mark{fill:var(--rose);stroke:#fff}.cv-scan{display:none}
   .is-reel .hc-slide,.is-reel .hc-slide.is-on{transition:none}
+}
+
+/* ===== capabilities rail + details drawer (restored: the case-reel commit had removed the rail rules by mistake) ===== */
+.hc-snap{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px var(--pad) 28px;scroll-padding-inline:var(--pad);-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.hc-snap>li{flex:0 0 min(420px,84vw);scroll-snap-align:start}
+@media (min-width:1300px){.hc-snap{padding-inline:calc((100vw - var(--wrap))/2 + var(--pad));scroll-padding-inline:calc((100vw - var(--wrap))/2 + var(--pad))}}
+.hc-more{align-self:flex-start;font:700 15px var(--font);color:var(--hc-ink);background:none;border:0;padding:6px 0;cursor:pointer}
+.hc-more:hover{text-decoration:underline}
+.hc-drawer{border:0;padding:0;margin:0 0 0 auto;height:100dvh;max-height:100dvh;width:min(560px,100vw);background:var(--paper);color:var(--ink);box-shadow:-30px 0 60px -20px color-mix(in srgb,var(--navy) 40%,transparent)}
+.hc-drawer::backdrop{background:color-mix(in srgb,var(--navy) 60%,transparent)}
+.hc-drawer-in{padding:clamp(24px,4vw,44px);position:relative}
+.hc-drawer h3{font-size:clamp(26px,3vw,34px);margin:8px 0 20px}
+.hc-drawer h4{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:22px 0 6px}
+.hc-x{position:absolute;right:16px;top:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:26px;line-height:1;cursor:pointer}
+@media (max-width:640px){.hc-drawer{width:100vw}}
+.hc-grp-tabs-wrap{display:none}
+.hc-more{display:none}
+
+/* ===== ONE SECTION = ONE SCREEN (desktop) =====
+   Each section is at least the visible height below the header (--fit). Type, gaps and mockups scale with the viewport HEIGHT
+   (vh clamps), so the content fits at short laptop heights; secondary items are dropped at short heights, never cropped. */
+.hc{--vpad:clamp(14px,3.2vh,40px);--fab:0px}
+@media (min-width:1024px) and (min-height:480px){
+  .hc{--fab:52px}
+  .hc>section:not(.hc-problem):not(.hc3d){min-height:var(--fit);display:flex;flex-direction:column;justify-content:center;padding-block:var(--vpad) calc(var(--vpad) + var(--fab))}
+  .hc>section>.wrap,.hc>section>.hc-capgroups{width:100%}
+  .hc-head{margin-bottom:clamp(10px,2.6vh,40px)}
+  .hc-head h2,.hc-teaser h2{font-size:clamp(26px,min(4.4vw,6.2vh),56px)}
+  .hc-intro{font-size:clamp(14px,min(1.5vw,2.3vh),19px);margin-top:clamp(6px,1.4vh,16px)}
+  .hc-rule{margin:clamp(8px,1.4vh,14px) 0 clamp(8px,1.8vh,18px)}
+  .hc-btns{margin-top:clamp(12px,2.4vh,26px)}
+  /* hero + CTA */
+  .hc-hero{min-height:var(--fit)}
+  .hc .hc-hero-in{padding-top:var(--vpad);padding-bottom:calc(var(--vpad) + var(--fab))}
+  .hc-hero h1,.hc-hero h1.hc-h1-md{font-size:clamp(28px,min(3.4vw,5.6vh),52px)}
+  .hc-hero-card,.hc-hero-panel{max-width:min(440px,calc(var(--fit) * .62))}
+  .hc-cta{padding-block:var(--vpad) calc(var(--vpad) + var(--fab))}
+  .hc-cta h2{font-size:clamp(30px,min(5.6vw,9vh),76px)}
+  .hc-cta p{font-size:clamp(15px,2.4vh,21px);margin-top:clamp(10px,2vh,22px)}
+  /* the problem (pinned) */
+  .is-stack .hc-prob-pin{padding:clamp(10px,2.6vh,40px) 0}
+  .is-stack .hc-prob-right{height:clamp(300px,calc(var(--fit) * .72),460px)}
+  .is-stack .hc-prob-cards,.is-stack .hc-prob-end{top:clamp(34px,calc(var(--fit) * .1),70px);height:clamp(250px,calc(var(--fit) * .56),380px)}
+  .hc .hc-problem-title{font-size:clamp(26px,min(3.4vw,5.4vh),48px)}
+  .hc-prob-support{font-size:clamp(14px,2.2vh,18px)}
+  .hc-pcard{padding:clamp(14px,2.8vh,28px) clamp(18px,2vw,30px) clamp(12px,2vh,22px);gap:clamp(6px,1.2vh,12px)}
+  .hc-pcard p{font-size:clamp(19px,min(2.3vw,3.7vh),34px)}
+  .hc-pcard-viz{height:clamp(90px,17vh,150px)}
+  .hc-prob-end p{font-size:clamp(19px,min(2.3vw,3.7vh),34px)}
+  /* how it works (pinned 3D) */
+  .is-pinned3d .hc3d-panel{padding:clamp(14px,2.6vh,32px) clamp(18px,2.2vw,32px)}
+  .hc3d-head h2{font-size:clamp(22px,min(3vw,4.6vh),40px)}
+  .hc3d-head .hc-intro{font-size:clamp(13px,2.1vh,17px)}
+  .is-pinned3d .hc3d-body{margin-top:clamp(10px,2vh,22px);padding-top:clamp(10px,2vh,20px)}
+  .hc3d-n{font-size:clamp(34px,8.5vh,84px)}
+  .hc3d h3{font-size:clamp(20px,3.6vh,32px)}
+  .is-pinned3d .hc3d-list p{font-size:clamp(13px,2.1vh,15.5px);margin-top:clamp(4px,.8vh,8px)}
+  /* what leaders see */
+  .hc-tablist{margin-bottom:clamp(10px,2.2vh,28px)}
+  .hc-tablist [role=tab]{padding:clamp(8px,1.6vh,14px) 18px;min-height:0}
+  .hc-panel h3{font-size:clamp(20px,min(3vw,4.4vh),38px)}
+  .hc-ticks{gap:clamp(6px,1.4vh,14px);margin-top:clamp(10px,2vh,22px)}
+  .hc-ticks li{font-size:clamp(14px,2.1vh,17px);line-height:1.45}
+  .hc-panel-viz figcaption{margin-top:clamp(4px,.8vh,10px)}
+  .hc-panel-viz>svg,.hc-panel-viz .dash{max-height:clamp(180px,calc(var(--fit) * .4),420px)}
+  /* teaser, engagement, trust */
+  .hc-teaser-img img{max-height:calc(var(--fit) - 2 * var(--vpad) - var(--fab) - 8px);width:auto;max-width:100%;margin-inline:auto}
+  .hc-timeline h3{font-size:clamp(18px,3vh,22px);margin:6px 0 4px}
+  .hc-timeline li p:last-child{font-size:clamp(13.5px,2vh,15.5px)}
+  .hc-trust-photo{aspect-ratio:auto;height:clamp(200px,calc(var(--fit) * .56),540px)}
+  .hc-trust h3{font-size:clamp(18px,3.2vh,30px);margin-bottom:clamp(4px,1vh,12px)}
+  .hc-trust p{font-size:clamp(14px,2.1vh,17px)}
+  .hc-trust-wrap .hc-trust{gap:clamp(12px,2.6vh,24px)}
+  /* capabilities: one group at a time (tabs), three cards across */
+  .hc-capsec .hc-head{margin-bottom:clamp(6px,1.4vh,16px)}
+  .hc-capsec .hc-grp-tabs-wrap{display:block}
+  .hc-grp-tabs{margin-bottom:clamp(8px,1.8vh,20px)}
+  .hc-grp-tabs button{font:700 15px var(--font);color:var(--muted);background:none;border:0;border-bottom:3px solid transparent;padding:clamp(6px,1.2vh,12px) 18px;cursor:pointer}
+  .hc-grp-tabs button.is-on{color:var(--ink);border-bottom-color:var(--hc)}
+  .hc-capgroups{display:grid}
+  .hc-capgroups .hc-group{grid-area:1/1}
+  .hc-capsec.is-tabbed .hc-group{opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}
+  .hc-capsec.is-tabbed .hc-group.is-on{opacity:1;visibility:visible;transition:opacity .35s ease}
+  .hc-capsec .hc-group-head{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .hc-capsec .hc-group{position:relative}
+  .hc-capsec .hc-caps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.6vw,20px);overflow:visible;padding:0 var(--pad);margin:0 auto;max-width:var(--wrap);scroll-snap-type:none}
+  .hc-capsec .hc-caps>li{flex:none}
+  .hc-cap{padding:clamp(12px,2.4vh,26px) clamp(16px,1.8vw,26px);gap:clamp(5px,1vh,12px);border-radius:20px}
+  .hc-cap-art{display:none}
+  .hc-bignum{font-size:clamp(34px,7vh,72px)!important}
+  .hc-cap h4{font-size:clamp(18px,3.2vh,26px)}
+  .hc-cap-head{font-size:clamp(14px,2.1vh,17px)}
+  .hc-cap .hc-ticks{gap:clamp(5px,1vh,12px)}
+  .hc-cap .hc-ticks li{font-size:clamp(13px,1.9vh,15.5px)}
+  /* delivery: pinned, one stage at a time */
+  .hc-delivery.is-pindel .hc-del-grid{align-items:center}
+  .hc-delivery.is-pindel .hc-del-rail{position:static}
+  .hc-delivery.is-pindel .hc-del-rail li{font-size:clamp(16px,3vh,28px);padding:clamp(5px,1.1vh,10px) 0 clamp(5px,1.1vh,10px) 20px}
+  .hc-delivery.is-pindel .hc-del-stages{display:grid;gap:0}
+  .hc-delivery.is-pindel .hc-del-stages>li{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(12px);padding:clamp(14px,2.8vh,36px) clamp(18px,2.2vw,36px);transition:opacity .45s ease,transform .45s ease,visibility 0s linear .45s}
+  .hc-delivery.is-pindel .hc-del-stages>li.is-active{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .45s ease}
+  .hc-del-stages h3{font-size:clamp(22px,min(3vw,4.8vh),40px);margin:4px 0 clamp(4px,1vh,12px)}
+  .hc-del-desc{font-size:clamp(14px,2.2vh,18px)}
+  .hc-del-stages h4{margin:clamp(8px,1.8vh,24px) 0 0}
+  .hc-delivery .hc-ticks{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(4px,.9vh,10px) 22px;margin-top:clamp(6px,1.2vh,14px)}
+  .hc-delivery .hc-ticks li{font-size:clamp(13px,1.95vh,15.5px)}
+  .hc-outcome{margin-top:clamp(8px,1.8vh,24px);padding-top:clamp(6px,1.4vh,18px);font-size:clamp(14px,2.1vh,17px)}
+  /* proven outcomes (case reel) */
+  .hc-reel-head{margin-bottom:clamp(8px,1.8vh,24px)}
+  .hc-reel .hc-head{margin:0}
+  .hc-reel .hc-head h2{font-size:clamp(24px,min(3.2vw,4.8vh),44px)}
+  .hc-reel .hc-rule{margin:clamp(6px,1vh,12px) 0 clamp(4px,1vh,10px)}
+  .hc-reel .hc-intro{margin-top:4px;font-size:clamp(13px,2vh,17px)}
+  .hc-slide{min-height:0;border-radius:clamp(18px,2.4vh,28px)}
+  .is-reel .hc-slide,.hc-reel .hc-slide{height:clamp(250px,calc(var(--fit) * .53),580px)}
+  .hc-slide-viz{min-height:0}
+  .hc-slide-n{font-size:clamp(34px,6vh,72px);top:clamp(8px,1.6vh,18px);left:clamp(14px,1.6vw,24px)}
+  .hc-slide-body{padding:clamp(12px,2.4vh,34px) clamp(18px,2.6vw,38px);gap:clamp(4px,.9vh,12px);overflow:hidden}
+  .hc-slide-body h3{font-size:clamp(20px,min(2.4vw,3.8vh),32px)}
+  .hc-slide-body dt{margin-top:clamp(2px,.8vh,10px);font-size:clamp(11px,1.5vh,12.5px)}
+  .hc-slide-body dd{font-size:clamp(13.5px,2.05vh,16.5px);line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .hc-slide-body .hc-more{display:inline-block;margin-top:auto;padding:2px 0}
+  .hc-slide-body .hc-chips{margin-top:clamp(2px,.6vh,6px);padding-top:0;gap:6px}
+  .hc-slide-body .hc-chips li{font-size:clamp(11.5px,1.7vh,12.5px);padding:3px 10px}
+  .hc-figs li{padding:clamp(4px,.8vh,10px) 12px}.hc-figs strong{font-size:clamp(18px,3.2vh,26px)}.hc-figs span{font-size:clamp(11px,1.6vh,13px)}
+  .hc-film{margin-top:clamp(8px,1.6vh,22px);gap:clamp(8px,1vw,14px)}
+  .hc-film-btn{padding:clamp(4px,.9vh,10px);grid-template-columns:clamp(46px,7vh,72px) minmax(0,1fr)}
+  .hc-film-pic{width:clamp(46px,7vh,72px);height:clamp(34px,5.4vh,56px)}
+  .hc-film-t{font-size:clamp(12px,1.9vh,14px)}
+}
+@media (min-width:1024px) and (min-height:480px) and (max-height:760px){
+  .hc-reel .hc-intro,.hc3d-head .hc-intro,.hc-capsec .hc-intro,.hc3d-list .hc-chips{display:none}
+  .hc-cap .hc-ticks li:nth-child(3){display:none}
+  .hc-delivery .hc-ticks li:nth-child(5){display:none}
+  .hc-teaser .hc-intro+.hc-intro{display:none}
+}
+@media (min-width:1024px) and (min-height:480px) and (max-height:640px){
+  .hc-panel-copy .hc-ticks li:nth-child(3){display:none}
+}
+/* floating buttons on these pages: smaller, tucked into the corner (sections reserve --fab at the bottom) */
+body:has(.hc) .fab{right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));gap:8px}
+body:has(.hc) .abtn.fab-talk{min-height:38px;padding:0 16px;font-size:14px}
+body:has(.hc) .fab-top{width:34px;height:34px}
+@media (prefers-reduced-motion:reduce){.hc-delivery.is-pindel .hc-del-stages>li{transition:none}}
+
+/* second pass: tighter heads for the denser sections */
+@media (min-width:1024px) and (min-height:480px){
+  .hc-capsec .hc-head h2,.hc-delivery .hc-head h2{font-size:clamp(24px,min(3.6vw,5vh),44px)}
+  .hc-capsec .hc-head,.hc-delivery .hc-head{margin-bottom:clamp(6px,1.4vh,16px)}
+  .hc-capsec .hc-rule,.hc-delivery .hc-rule{margin:clamp(5px,1vh,10px) 0}
+  .hc-cap-head{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .hc-hero p{font-size:clamp(14px,2.3vh,19px)}
+  .hc-hero .crumbs{margin-bottom:clamp(6px,1.6vh,20px)}
+  .hc-hero .hc-btns{margin-top:clamp(10px,2vh,22px)}
+  .hc-hero-hc h1,.hc-hero h1.hc-h1-md{font-size:clamp(26px,min(3vw,4.8vh),46px)}
+  .hc-del-title{margin-bottom:clamp(6px,1.4vh,18px)}
+  .hc-del-grid{gap:clamp(20px,3vw,64px)}
+  .hc-delivery.is-pindel .hc-del-stages>li{padding:clamp(12px,2.2vh,32px) clamp(18px,2.2vw,32px)}
+}
+@media (min-width:1024px) and (min-height:480px) and (max-height:760px){
+  .hc-delivery .hc-head .hc-intro,.hc-hero-hc .hc-eyebrow+*+p{display:none}
+  .hc-del-desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+}
+@media (min-width:1024px) and (min-height:480px) and (max-height:640px){
+  .hc-delivery .hc-ticks li:nth-child(4){display:none}
+  .hc-cap-head{-webkit-line-clamp:2}
+}
+
+/* the case reel takes whatever height is left under its header row and above the filmstrip */
+@media (min-width:1024px) and (min-height:480px){
+  .hc-reel>.wrap{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
+  .hc-reel .hc-stage{flex:1 1 0;min-height:250px}
+  .is-reel .hc-slide,.hc-reel .hc-slide{height:auto;min-height:0}
+  .hc-reel:not(.is-reel) .hc-slide{height:clamp(250px,calc(var(--fit) * .53),580px)}
+}
+@media (min-width:1024px) and (min-height:480px) and (max-height:700px){
+  .hc-capsec .hc-eyebrow,.hc-capsec .hc-rule,.hc-delivery .hc-eyebrow,.hc-delivery .hc-rule,.hc-reel .hc-eyebrow,.hc-reel .hc-rule{display:none}
+}
+
+/* the reel decides what to show from the height its stage really has */
+@media (min-width:1024px) and (min-height:480px){
+  .is-reel .hc-slide{container-type:size}
+  .is-reel .hc-figs{display:none}
+  @container (min-height:640px){.hc-figs{display:flex}}
+  @container (max-height:560px){.hc-slide-body dl dt:nth-of-type(2),.hc-slide-body dl dd:nth-of-type(2){display:none}}
+  @container (max-height:400px){.hc-slide-body dd{-webkit-line-clamp:2}}
+  @container (max-height:345px){.hc-slide-body .hc-chips{display:none}}
 }

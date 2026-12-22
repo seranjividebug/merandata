@@ -45,6 +45,20 @@ const canMotion = () =>
  * Under prefers-reduced-motion nothing is loaded and all content stays visible and static.
  * Only transform and opacity are animated. The libraries load after hydration, in their own chunk.
  */
+/** Real height of the sticky header, as --hc-head on the page root (sections are sized to the screen below it). */
+export const headH = () => Math.round(document.querySelector(".header")?.getBoundingClientRect().height || 81);
+export function useFitVars(rootRef) {
+  useEffect(() => {
+    const root = rootRef.current, header = document.querySelector(".header");
+    if (!root || !header) return undefined;
+    const set = () => root.style.setProperty("--hc-head", headH() + "px");
+    set();
+    const ro = typeof ResizeObserver === "function" ? new ResizeObserver(set) : null;
+    ro?.observe(header); window.addEventListener("resize", set);
+    return () => { ro?.disconnect(); window.removeEventListener("resize", set); };
+  }, [rootRef]);
+}
+
 export function useScrollMotion(rootRef, setup) {
   useEffect(() => {
     if (!canMotion() || !rootRef.current) return undefined;

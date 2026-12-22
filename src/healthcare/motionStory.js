@@ -1,4 +1,5 @@
 import { story3d } from "./story3d/state";
+import { headH } from "./kit";
 
 // Scroll-driven parts: the pinned five-stage story (page 1) and the active stage of the delivery stepper (page 2).
 // Everything is plain content in the HTML; these only add classes and animate transform/opacity through CSS.
@@ -51,7 +52,7 @@ export function problemMotion(gsap, ScrollTrigger, mm, root) {
     tl.fromTo(bar, { scaleX: 0.04 }, { scaleX: 1, duration: tl.duration(), ease: "none" }, 0);
     let shown = 0;
     const st = ScrollTrigger.create({
-      trigger: sec, start: "top top+=80", end: () => "+=" + Math.round(window.innerHeight * 3.8), pin, anticipatePin: 1, scrub: 0.5, animation: tl, invalidateOnRefresh: true,
+      trigger: sec, start: () => "top top+=" + headH(), end: () => "+=" + Math.round(window.innerHeight * 3.8), pin, anticipatePin: 1, scrub: 0.5, animation: tl, invalidateOnRefresh: true,
       onUpdate: () => {
         const t = tl.time();
         const idx = Math.min(cards.length - 1, Math.max(0, Math.floor((t + 0.5) / L)));
@@ -99,7 +100,7 @@ export function story3dMotion(gsap, ScrollTrigger, mm, root) {
     let cur = -1;
     sec.classList.add("is-pinned3d"); setStage(0); story3d.p = 0; story3d.sp = 0; cur = 0;
     const st = ScrollTrigger.create({
-      trigger: sec, start: "top top+=80", end: () => "+=" + Math.round(window.innerHeight * screens), pin: sec.querySelector(".hc3d-pin"), anticipatePin: 1, scrub: true, invalidateOnRefresh: true,
+      trigger: sec, start: () => "top top+=" + headH(), end: () => "+=" + Math.round(window.innerHeight * screens), pin: sec.querySelector(".hc3d-pin"), anticipatePin: 1, scrub: true, invalidateOnRefresh: true,
       onUpdate: (s) => {
         story3d.p = s.progress; sec.style.setProperty("--p", s.progress.toFixed(4));
         const i = Math.min(steps.length - 1, Math.floor(s.progress * steps.length));
@@ -119,13 +120,52 @@ export function story3dMotion(gsap, ScrollTrigger, mm, root) {
 export function deliveryMotion(gsap, ScrollTrigger, mm, root) {
   const sec = root.querySelector("[data-delivery]");
   if (!sec) return;
-  mm.add("(min-width: 900px)", () => {
+  // desktop: the section pins for four steps and shows one stage at a time, so it always fits one screen
+  mm.add("(min-width: 1024px) and (min-height: 480px)", () => {
     const cards = gsap.utils.toArray("[data-stage-card]", sec);
     const items = gsap.utils.toArray("[data-rail-item]", sec);
-    sec.classList.add("is-stepper");
+    const n = cards.length;
+    sec.classList.add("is-stepper", "is-pindel");
     const set = (i) => { cards.forEach((c, k) => c.classList.toggle("is-active", k === i)); items.forEach((c, k) => { c.classList.toggle("is-active", k === i); c.classList.toggle("is-done", k < i); }); };
     set(0);
-    const sts = cards.map((c, i) => ScrollTrigger.create({ trigger: c, start: "top 55%", end: "bottom 55%", onToggle: (s) => { if (s.isActive) set(i); } }));
-    return () => { sts.forEach((s) => s.kill()); sec.classList.remove("is-stepper"); [...cards, ...items].forEach((e) => e.classList.remove("is-active", "is-done")); };
+    const st = ScrollTrigger.create({
+      trigger: sec, start: () => "top top+=" + headH(), end: () => "+=" + Math.round(window.innerHeight * 0.8 * n), pin: true, anticipatePin: 1, invalidateOnRefresh: true,
+      onUpdate: (self) => set(Math.min(n - 1, Math.floor(self.progress * n))),
+    });
+    return () => { st.kill(); sec.classList.remove("is-stepper", "is-pindel"); [...cards, ...items].forEach((e) => e.classList.remove("is-active", "is-done")); };
+  });
+}
+
+/**
+ * Gentle snap: when scrolling stops near the start of a section (or a stage inside a pinned one) it settles there.
+ * Far from any point it does nothing, so scrolling never feels locked. Off for reduced motion, touch-sized and short windows.
+ */
+export function snapMotion(gsap, ScrollTrigger, mm, root) {
+  mm.add("(min-width: 1024px) and (min-height: 480px) and (prefers-reduced-motion: no-preference)", () => {
+    let pts = [];
+    const build = () => {
+      const hh = headH(), list = [];
+      root.querySelectorAll(":scope > section, :scope > .pin-spacer > section").forEach((sec) => {
+        const pinned = ScrollTrigger.getAll().find((t) => t.pin && (t.pin === sec || sec.contains(t.pin) || t.pin.contains(sec)));
+        if (!pinned) { list.push(sec.getBoundingClientRect().top + window.scrollY - hh); return; }
+        const n = sec.matches("[data-delivery]") ? 4 : sec.matches("[data-problem]") ? 4 : 5, mid = sec.matches("[data-delivery]");
+        for (let k = 0; k < n; k++) list.push(pinned.start + (pinned.end - pinned.start) * (mid ? (k + 0.5) / n : k / (n - 1)));
+      });
+      pts = list.sort((a, b) => a - b);
+    };
+    const st = ScrollTrigger.create({
+      start: 0, end: "max",
+      snap: {
+        snapTo: (v) => {
+          const max = ScrollTrigger.maxScroll(window); if (!pts.length || !max) return v;
+          const px = v * max; let best = pts[0];
+          for (const p of pts) if (Math.abs(p - px) < Math.abs(best - px)) best = p;
+          return Math.abs(best - px) > window.innerHeight * 0.4 ? v : Math.min(best, max) / max;
+        },
+        duration: { min: 0.25, max: 0.6 }, delay: 0.12, ease: "power2.inOut",
+      },
+    });
+    ScrollTrigger.addEventListener("refresh", build); build();
+    return () => { ScrollTrigger.removeEventListener("refresh", build); st.kill(); };
   });
 }

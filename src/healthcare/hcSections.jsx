@@ -1,5 +1,5 @@
 // Sections that only appear on /solutions/hc-insights/.
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import AnimatedButton from "../components/AnimatedButton";
 import { Breadcrumb } from "../components/QlikBits";
 import { useSectionLink } from "../nav";
@@ -37,11 +37,11 @@ export function HcHero() {
 }
 
 /** Two groups of big numbered cards in a horizontal snap rail (arrows scroll it one card at a time). */
-function Rail({ group, gi }) {
+function Rail({ group, gi, active }) {
   const ref = useRef(null);
   const by = (dir) => { const el = ref.current; if (el) el.scrollBy({ left: dir * (el.firstElementChild?.offsetWidth + 20 || 360), behavior: "smooth" }); };
   return (
-    <div className="hc-group">
+    <div className={"hc-group" + (active ? " is-on" : "")}>
       <div className="hc-group-head">
         <h3>{group.name}</h3>
         <div className="hc-arrows">
@@ -67,10 +67,20 @@ function Rail({ group, gi }) {
 }
 
 export function Capabilities() {
+  const [on, setOn] = useState(0);
+  const [live, setLive] = useState(false);
+  useEffect(() => setLive(true), []);
   return (
-    <section id="capabilities" className="hc-light" aria-labelledby="hci-cap-h">
+    <section id="capabilities" className={"hc-light hc-capsec" + (live ? " is-tabbed" : "")} aria-labelledby="hci-cap-h">
       <div className="wrap"><Head2 id="hci-cap-h" eyebrow="Capabilities" title={CAPABILITIES.title} intro={CAPABILITIES.intro} /></div>
-      {CAPABILITIES.groups.map((g, i) => <Rail key={g.name} group={g} gi={i} />)}
+      <div className="wrap hc-grp-tabs-wrap">
+        <div className="hc-tablist hc-grp-tabs" role="group" aria-label="Capability groups">
+          {CAPABILITIES.groups.map((g, i) => <button key={g.name} type="button" aria-pressed={on === i} className={on === i ? "is-on" : ""} onClick={() => setOn(i)}>{g.name}</button>)}
+        </div>
+      </div>
+      <div className="hc-capgroups">
+        {CAPABILITIES.groups.map((g, i) => <Rail key={g.name} group={g} gi={i} active={on === i} />)}
+      </div>
     </section>
   );
 }

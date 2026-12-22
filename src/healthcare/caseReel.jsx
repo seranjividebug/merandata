@@ -16,6 +16,11 @@ export default function CaseReel() {
   const [live, setLive] = useState(false); // true once the browser runs the reel
   const [rm, setRm] = useState(false);
   const touch = useRef(null);
+  const [open, setOpen] = useState(null); // case shown in the details drawer (full text)
+  const dlg = useRef(null), last = useRef(null);
+  const c = open === null ? null : cases[open];
+  useEffect(() => { const d = dlg.current; if (!d) return; if (c && !d.open) d.showModal(); if (!c && d.open) d.close(); }, [c]);
+  const close = () => { setOpen(null); last.current?.focus(); };
   useEffect(() => { setLive(true); setRm(window.matchMedia("(prefers-reduced-motion: reduce)").matches); }, []);
   const go = useCallback((i) => setOn(((i % total) + total) % total), [total]);
   const onKey = (e) => {
@@ -63,11 +68,27 @@ export default function CaseReel() {
                     <dt>Result</dt><dd>{k.result}</dd>
                   </dl>
                   <ul className="hc-chips light">{k.tech.map((t) => <li key={t}>{t}</li>)}</ul>
+                  <button type="button" className="hc-more" onClick={(e) => { last.current = e.currentTarget; setOpen(i); }} aria-label={`Read the full case: ${k.title}`}>Full case <span aria-hidden="true">→</span></button>
                 </div>
               </div>
             );
           })}
         </div>
+
+        <dialog ref={dlg} className="hc-drawer" aria-labelledby="hc-drawer-h" onClose={() => setOpen(null)} onClick={(e) => { if (e.target === dlg.current) close(); }}>
+          {c && (
+            <div className="hc-drawer-in">
+              <button type="button" className="hc-x" onClick={close} aria-label="Close details">×</button>
+              <p className="hc-case-client">{c.client}</p>
+              <h3 id="hc-drawer-h">{c.title}</h3>
+              {c.figures && <ul className="hc-figs">{c.figures.map((f) => <li key={f.label}><strong>{f.value}</strong><span>{f.label}</span></li>)}</ul>}
+              <h4>Challenge</h4><p>{c.challenge}</p>
+              <h4>What we built</h4><p>{c.built}</p>
+              <h4>Result</h4><p>{c.result}</p>
+              <ul className="hc-chips light">{c.tech.map((t) => <li key={t}>{t}</li>)}</ul>
+            </div>
+          )}
+        </dialog>
 
         <ol className="hc-film" aria-label="Choose a case">
           {cases.map((k, i) => (

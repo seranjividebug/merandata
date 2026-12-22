@@ -5,15 +5,16 @@ import PageMeta from "../components/PageMeta";
 import { HC_PATH, showProvenOutcomes } from "../data/healthcare";
 import { IMG_DIR } from "../data/healthcare";
 import { IMAGES } from "./images";
-import { commonMotion, useScrollMotion } from "./kit";
-import { problemMotion, story3dMotion } from "./motionStory";
+import { commonMotion, useFitVars, useScrollMotion } from "./kit";
+import { problemMotion, snapMotion, story3dMotion } from "./motionStory";
 import DataStory3D from "./story3d/DataStory3D";
 import { CtaBand, Engagement, HcTeaser, IndustryHero, LeadersTabs, ProblemBand, ProvenOutcomes, Trust } from "./sections";
 import "./healthcare.css";
 
 export default function HealthcareIndustryPage() {
   const root = useRef(null);
-  useScrollMotion(root, (gsap, ST, mm, el) => { commonMotion(gsap, ST, mm, el); problemMotion(gsap, ST, mm, el); story3dMotion(gsap, ST, mm, el); });
+  useFitVars(root);
+  useScrollMotion(root, (gsap, ST, mm, el) => { commonMotion(gsap, ST, mm, el); problemMotion(gsap, ST, mm, el); story3dMotion(gsap, ST, mm, el); snapMotion(gsap, ST, mm, el); });
   const w = IMAGES.hero.widths;
   const set = (ext) => w.map((x) => `${IMG_DIR}hero-${x}.${ext} ${x}w`).join(", ");
   return (

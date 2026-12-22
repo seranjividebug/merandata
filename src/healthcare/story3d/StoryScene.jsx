@@ -69,7 +69,7 @@ export default function StoryScene({ mobile, active, onReady }) {
   const full = tier >= 2;
   const maxDpr = mobile ? 1.25 : 1.5;
   return (
-    <Canvas dpr={[1, maxDpr]} frameloop={active ? "always" : "never"} camera={{ fov: 52, near: 0.1, far: 140, position: [0, 0.5, 7] }}
+    <Canvas dpr={[1, maxDpr]} frameloop={active ? "always" : "never"} camera={{ fov: 60, near: 0.1, far: 140, position: [0, 0.5, 7] }}
       gl={{ antialias: tier === 0, powerPreference: "high-performance", alpha: false, stencil: false }} onCreated={({ gl }) => gl.setClearColor(tk.navy)}>
       <fog attach="fog" args={[tk.navy, 14, 80]} />
       <Env />
