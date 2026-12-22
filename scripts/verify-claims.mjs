@@ -12,7 +12,7 @@ await server.close();
 const load2 = async () => social;
 
 const ORIGIN = "https://meridanta.com";
-const PAGES = { "/": "dist/index.html", "/qlik/": "dist/qlik/index.html", "/industries/healthcare/": "dist/industries/healthcare/index.html", "/industries/communications-media-entertainment/": "dist/industries/communications-media-entertainment/index.html", "/privacy/": "dist/privacy/index.html", "/contact/": "dist/contact/index.html", ...Object.fromEntries(services.SERVICE_PAGES.map((s) => [services.servicePath(s), `dist/services/${s.slug}/index.html`])) };
+const PAGES = { "/": "dist/index.html", "/solutions/hc-insights/": "dist/solutions/hc-insights/index.html", "/qlik/": "dist/qlik/index.html", "/industries/healthcare/": "dist/industries/healthcare/index.html", "/industries/communications-media-entertainment/": "dist/industries/communications-media-entertainment/index.html", "/privacy/": "dist/privacy/index.html", "/contact/": "dist/contact/index.html", ...Object.fromEntries(services.SERVICE_PAGES.map((s) => [services.servicePath(s), `dist/services/${s.slug}/index.html`])) };
 // Drafts (noindex) are built and linked from the menu but are not in the sitemap or llms files.
 const INDEXED = Object.keys(PAGES).filter((u) => !seo.seoFor(u)?.noindex);
 const html = Object.fromEntries(Object.entries(PAGES).map(([u, f]) => [u, readFileSync(f, "utf8")]));
@@ -49,7 +49,8 @@ console.log("CLAIM 1: full content in the built HTML (not only the active slide 
   for (const [label, want, got] of rows) ok(want === got, `${label.padEnd(54)} ${got}/${want}`);
   for (const d of data.INDUSTRIES) {
     const t = textOf(`/industries/${d.slug}/`);
-    ok([d.ch, d.op, d.ca].every((x) => t.includes(x)), `/industries/${d.slug}/: challenges, opportunities and capabilities text present`);
+    // The healthcare page has its own design (src/healthcare); its copy is checked in CLAIM H below.
+    if (d.slug !== "healthcare") ok([d.ch, d.op, d.ca].every((x) => t.includes(x)), `/industries/${d.slug}/: challenges, opportunities and capabilities text present`);
   }
   const inactivePanels = (html["/qlik/"].match(/class="ax-panel[^"]*is-inactive/g) || []).length;
   ok(inactivePanels === 4 && !/<div[^>]*class="ax-panel[^"]*"[^>]*\shidden/.test(html["/qlik/"]), `/qlik: ${inactivePanels} inactive accelerator panels are in the HTML, hidden with a CSS class and not the hidden attribute`);
@@ -207,7 +208,7 @@ console.log("CLAIM E: header, hero banners, /contact page, Qlik shown as a word"
     const d = doc[u];
     const nav = [...d.querySelectorAll("header nav.nav > a, header nav.nav > .nav-dd > button")].map((e) => e.textContent.trim());
     ok(nav.join("|") === data.HEADER_NAV.map((n) => n.label).join("|"), `${u.padEnd(48)} header nav: ${nav.join(", ")}`);
-    const dd = [...d.querySelectorAll("header nav.nav .nav-dd-list a")].map((a) => a.textContent.trim());
+    const dd = [...d.querySelectorAll("header nav.nav #svc-menu a")].map((a) => a.textContent.trim());
     ok(dd.join("|") === services.SERVICE_MENU.map((s) => s.label).join("|") && !!d.querySelector('header nav.nav .nav-dd-btn[aria-expanded="false"][aria-controls="svc-menu"]'), `${u.padEnd(48)} Services dropdown: ${dd.length} links in the HTML, button has aria-expanded`);
     ok(d.querySelector(".brand-tag")?.textContent.trim().toUpperCase() === data.BRAND_TAGLINE.toUpperCase(), `${u.padEnd(48)} brand tagline is text in the header`);
     const talk = d.querySelector("header a.cta-head");
@@ -275,16 +276,45 @@ console.log("CLAIM F: service pages (one template, content from src/services.js)
   ok(homeLd.some((n) => n.url === ORIGIN + "/services/data-engineering-analytics/") && homeLd.every((n) => !/consulting-delivery|ai-solutions/.test(n.url)), "home Service JSON-LD points to the data engineering page, not to the noindex drafts");
 }
 
+console.log("CLAIM H: healthcare pages (industry + HC Insights) copy is in the built HTML and no prospect names appear");
+{
+  const hc = await (async () => { const sv = await createServer({ configFile: false, appType: "custom", logLevel: "silent", server: { middlewareMode: true } }); const m = await sv.ssrLoadModule("/src/data/healthcare.js"); await sv.close(); return m; })();
+  const ind = textOf("/industries/healthcare/"), hci = textOf("/solutions/hc-insights/");
+  ok(ind.includes(hc.HERO.h1) && ind.includes(hc.HERO.sub), "industry page: hero H1 and sub");
+  ok(hc.PROBLEM.statements.every((x) => ind.includes(x)), "industry page: the 4 problem statements");
+  ok(hc.STORY.stages.every((x) => ind.includes(x.title) && ind.includes(x.text)), "industry page: all 5 story stages are in the text");
+  ok(hc.LEADERS.tabs.every((t) => t.bullets.every((b) => ind.includes(b))), "industry page: all 4 dashboard tabs (12 bullets) are in the text");
+  ok(hc.ENGAGEMENT.models.every((m) => ind.includes(m.title) && ind.includes(m.time)), "industry page: 4 engagement models");
+  ok(hc.TRUST.statements.every((x) => ind.includes(x.text)), "industry page: trust statements");
+  ok(hci.includes(hc.HC.h1) && hci.includes(hc.HC.text), "HC Insights: H1 and intro paragraph (docx)");
+  const caps = hc.CAPABILITIES.groups.flatMap((g) => g.items);
+  ok(caps.length === 6 && caps.every((c) => hci.includes(c.title) && hci.includes(c.headline) && c.bullets.every((b) => hci.includes(b))), "HC Insights: 6 capabilities, headline and 3 bullets each");
+  ok(hc.OFFERINGS.stages.every((x) => hci.includes(x.description) && hci.includes(x.outcome) && x.activities.every((a) => hci.includes(a))), "HC Insights: 4 delivery stages (description, 5 activities, outcome)");
+  ok(hc.showAccelerators === false && !hci.includes(hc.ACCELERATORS.title) && hc.showProvenOutcomes === false && !ind.includes(hc.OUTCOMES.title) && !hci.includes(hc.OUTCOMES.title), "Accelerators and Proven outcomes are switched off (flags false) and not in the built pages");
+  // Prospect and client names are kept out of the repository: put one per line in scripts/.banned-names.local (git-ignored).
+  const local = existsSync("scripts/.banned-names.local") ? readFileSync("scripts/.banned-names.local", "utf8").split(/\r?\n/).map((x) => x.trim()).filter(Boolean) : [];
+  if (!local.length) console.log("  NOTE scripts/.banned-names.local not found: only the generic name check ran");
+  const banned = new RegExp(["SightSpectrum", "Sight Spectrum", ...local.map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))].join("|"), "i");
+  const files = ["dist/industries/healthcare/index.html", "dist/solutions/hc-insights/index.html", "dist/llms.txt", "dist/llms-full.txt", "dist/sitemap.xml"];
+  ok(files.every((f) => !banned.test(readFileSync(f, "utf8"))), "no prospect, client or SightSpectrum names in the healthcare pages or llms files");
+  ok(!/\b(400\+|82\+|ISO 9001|ISO 27001|CMMI)\b/.test(ind + hci), "no SightSpectrum company statistics or certifications");
+  ok(doc["/industries/healthcare/"].querySelectorAll("h1").length === 1 && doc["/solutions/hc-insights/"].querySelectorAll("h1").length === 1, "exactly one H1 per page");
+  const decorative = [...doc["/industries/healthcare/"].querySelectorAll(".viz text")].length + [...doc["/solutions/hc-insights/"].querySelectorAll(".viz text")].length;
+  ok(decorative === 0, `decorative SVG text is not in the prerendered HTML (${decorative} nodes)`);
+}
+
 console.log("CLAIM G: menu labels, one home page with compact sections, Qlik logo placement");
 {
   const labels = data.NAV.map((n) => n.label);
   ok(labels.join("|") === "Home|Services|Industries|Solutions|About" && data.HEADER_NAV.map((n) => n.label).join("|") === labels.join("|"), "menu labels and order (header and footer): " + labels.join(" | "));
-  const want = { Home: "/", Industries: "/#industries", "Solutions": "/#solutions", "About": "/#about" };
+  const want = { Home: "/", Industries: "/#industries", "About": "/#about" }; // Services and Solutions are dropdown buttons
   for (const u of Object.keys(PAGES)) {
     const d = doc[u];
     const hrefs = Object.fromEntries([...d.querySelectorAll("header nav.nav > a")].map((a) => [a.textContent.trim(), a.getAttribute("href")]));
     const m = [...d.querySelectorAll("#mnav > a:not(.btn), #mnav > .nav-dd > button")].map((e) => e.textContent.trim());
     const foot = [...d.querySelectorAll("footer a")].map((a) => a.textContent.trim());
+    const sol = [...d.querySelectorAll("header nav.nav #sol-menu a")].map((a) => a.getAttribute("href")).join("|");
+    ok(sol === data.SOLUTION_MENU.map((x) => x.to).join("|"), `${u.padEnd(48)} Solutions dropdown links: ${sol}`);
     ok(Object.entries(want).every(([k, v]) => hrefs[k] === v) && m.join("|") === labels.join("|") && labels.every((l) => foot.includes(l)), `${u.padEnd(48)} header links ${JSON.stringify(hrefs)}; mobile menu and footer use the same labels`);
   }
   const home = doc["/"];

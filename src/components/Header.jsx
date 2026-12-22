@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import logo from "../assets/logo-112.webp";
 import { BRAND_TAGLINE, HEADER_NAV } from "../data";
 import { SERVICE_MENU } from "../services";
+import { SOLUTION_MENU } from "../data";
 import { useSectionLink } from "../nav";
 import { I } from "./Icons";
 import Search from "./Search";
@@ -13,18 +14,18 @@ const Chevron = () => (
 );
 
 /**
- * The "Services" item: a disclosure button that opens a list of links. It opens on hover and on click or Enter/Space,
+ * The "Services" and "Solutions" items: a disclosure button that opens a list of links. It opens on hover and on click or Enter/Space,
  * closes on Escape (focus returns to the button), on a click elsewhere and when focus leaves. The links are always in
  * the HTML (hidden with a CSS class while closed), so crawlers see them.
  * `mobile` renders the same list as an expandable group inside the mobile menu.
  */
-function ServicesMenu({ label, mobile = false, onNavigate }) {
+function NavMenu({ label, items, menuId, mobile = false, onNavigate }) {
   const [open, setOpen] = useState(false);
   const root = useRef(null);
   const button = useRef(null);
   const closeTimer = useRef(null);
   const byHover = useRef(false); // opened by the pointer resting on the button (a click then keeps it open instead of closing it)
-  const id = mobile ? "svc-menu-m" : "svc-menu";
+  const id = mobile ? menuId + "-m" : menuId;
 
   useEffect(() => {
     if (!open) return undefined;
@@ -54,7 +55,7 @@ function ServicesMenu({ label, mobile = false, onNavigate }) {
         {label}<Chevron />
       </button>
       <ul id={id} className="nav-dd-list">
-        {SERVICE_MENU.map((s) => (
+        {items.map((s) => (
           <li key={s.label}><Link to={s.to} onClick={go}>{s.label}</Link></li>
         ))}
       </ul>
@@ -83,7 +84,9 @@ export default function Header({ active }) {
 
   const close = () => setOpen(false);
   const links = (mobile) => HEADER_NAV.map((n) => (n.id === "services"
-    ? <ServicesMenu key={n.id} label={n.label} mobile={mobile} onNavigate={close} />
+    ? <NavMenu key={n.id} label={n.label} items={SERVICE_MENU} menuId="svc-menu" mobile={mobile} onNavigate={close} />
+    : n.id === "solutions"
+    ? <NavMenu key={n.id} label={n.label} items={SOLUTION_MENU} menuId="sol-menu" mobile={mobile} onNavigate={close} />
     : <a key={n.id} {...link(n.id, close)} aria-current={active === n.id ? "true" : undefined}>{n.label}</a>));
   const talk = <>Let’s Talk<span className="sr"> – get in touch</span></>;
 

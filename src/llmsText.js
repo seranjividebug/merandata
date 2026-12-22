@@ -10,6 +10,7 @@ import { ABOUT, COMPANY, addressLine } from "./company";
 import { SITE, absoluteUrl } from "./seo";
 import { SERVICE_PAGES, servicePath } from "./services";
 import { PRIVACY_UPDATED, privacyText } from "./privacyData";
+import { CAPABILITIES, ENGAGEMENT, HC_INSIGHTS_PATH, HC_PATH, OFFERINGS, SUMMARIES } from "./data/healthcare";
 
 const TAGLINE = COMPANY.slogan;
 const PUBLISHED = caseStudies.filter((c) => c.published);
@@ -49,7 +50,10 @@ export function buildLlmsTxt() {
     link("Qlik Accelerators", "/qlik/#accelerators", accelerators.map((a) => a.title).join("; ")),
     "",
     "## Industries",
-    ...INDUSTRIES.map((d) => link(d.tab, `/industries/${d.slug}/`, d.cardDesc)),
+    ...INDUSTRIES.map((d) => link(d.tab, `/industries/${d.slug}/`, d.slug === "healthcare" ? SUMMARIES.industry : d.cardDesc)),
+    "",
+    "## Solutions",
+    link("HC Insights", HC_INSIGHTS_PATH, SUMMARIES.hcInsights),
     "",
     `## Case study highlights (${PUBLISHED.length} published on the Qlik page)`,
     ...featured.map((c) => link(c.title, caseUrl(c), `${c.summary} (${c.highlight.value} ${c.highlight.label})`)),
@@ -90,6 +94,13 @@ function industriesText() {
   ].join("\n")).join("\n\n");
 }
 
+function healthcareText() {
+  const caps = CAPABILITIES.groups.flatMap((g) => g.items.map((c) => `- ${c.title} (${g.name}): ${c.headline}`)).join("\n");
+  const stages = OFFERINGS.stages.map((s) => `- ${s.n} ${s.title}: ${s.description} Outcome: ${s.outcome}`).join("\n");
+  const models = ENGAGEMENT.models.map((m) => `- ${m.title} (${m.time}): ${m.text}`).join("\n");
+  return [`### Healthcare industry page (${absoluteUrl(HC_PATH)})`, "", SUMMARIES.industry, "", "**Engagement models**", models, "", `### HC Insights (${absoluteUrl(HC_INSIGHTS_PATH)})`, "", SUMMARIES.hcInsights, "", "**Capabilities**", caps, "", "**Four stages of delivery**", stages].join("\n");
+}
+
 function qlikText() {
   const offerings = QLIK_OFFERINGS.map((o, i) => `### ${o.title}\n\n${QLIK_JOURNEY[i].description} Outcome: ${QLIK_JOURNEY[i].outcome}\n\n${bullets(o.items)}`).join("\n\n");
   const caps = QLIK_CAPABILITIES.map((c) => `### ${c.title}\n\n${c.intro}\n\n${bullets(c.bullets)}`).join("\n\n");
@@ -124,6 +135,7 @@ export function buildLlmsFullTxt() {
     section("Highlights", slides),
     section("Services", servicesText()),
     section("Industries", industriesText()),
+    section("Healthcare and HC Insights", healthcareText()),
     section(`Qlik Center of Excellence (${absoluteUrl("/qlik/")})`, qlikText()),
     section("Qlik Accelerators", acceleratorsText()),
     section("Data Platforms & Cloud Solutions", platform),

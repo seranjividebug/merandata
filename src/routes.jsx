@@ -27,11 +27,14 @@ export const routes = [
         getStaticPaths: () => SERVICE_PAGES.map((s) => "services/" + s.slug),
       },
       { path: "qlik/*", element: <Navigate to="/qlik/#capabilities" replace /> },
+      // The healthcare industry page and the HC Insights solution page have their own designs (src/healthcare).
+      { path: "industries/healthcare", lazy: async () => ({ Component: (await import("./healthcare/HealthcareIndustryPage")).default }), entry: "src/healthcare/HealthcareIndustryPage.jsx" },
+      { path: "solutions/hc-insights", lazy: async () => ({ Component: (await import("./healthcare/HcInsightsPage")).default }), entry: "src/healthcare/HcInsightsPage.jsx" },
       {
         path: "industries/:slug",
         lazy: async () => ({ Component: (await import("./pages/IndustryRoute")).default }),
         entry: "src/pages/IndustryRoute.jsx",
-        getStaticPaths: () => INDUSTRIES.map((d) => "industries/" + d.slug),
+        getStaticPaths: () => INDUSTRIES.filter((d) => d.slug !== "healthcare").map((d) => "industries/" + d.slug),
       },
       // Also prerendered once as /404 (see ssgOptions in vite.config.js) and served by the host for unknown URLs.
       { path: "*", element: <NotFound /> },

@@ -4,6 +4,7 @@
 import { INDUSTRIES } from "./data";
 import { QLIK_OVERVIEW } from "./qlikData";
 import { SERVICE_PAGES, servicePath } from "./services";
+import { HC_INSIGHTS_PATH } from "./data/healthcare";
 
 export const SITE = {
   url: "https://meridanta.com",
@@ -58,10 +59,15 @@ const CONTACT = {
   description: "Tell Meridanta about your business challenge or technology initiative. Our AI, data, cloud and Qlik team will review your inquiry and reply by email.",
 };
 
+const HC_INSIGHTS_SEO = {
+  title: "HC Insights: Healthcare Data & Analytics | Meridanta",
+  description: "HC Insights unifies clinical, pharmacy and financial data with Power BI dashboards, automated reporting and 340B and FPAR compliance reports. By Meridanta.",
+};
+
 const INDUSTRY_SEO = {
   healthcare: {
     title: "Healthcare Data, AI & Analytics Solutions | Meridanta",
-    description: "AI and data solutions that help providers, payers and pharma improve affordability, patient outcomes and operational efficiency. Delivered by Meridanta.",
+    description: "Meridanta connects clinical, pharmacy and financial data for providers, payers and pharma: a trusted data hub, dashboards and automated regulatory reporting.",
   },
   "communications-media-entertainment": {
     title: "Communications, Media & Entertainment Solutions | Meridanta",
@@ -91,11 +97,12 @@ export const PAGES = [
     trail: [{ label: "Services", to: "/#services" }, { label: s.title }],
     sources: ["src/pages/ServicePage.jsx", "src/services.js"],
   })),
+  { path: HC_INSIGHTS_PATH, ...HC_INSIGHTS_SEO, trail: [{ label: "Solutions", to: "/#solutions" }, { label: "HC Insights" }], sources: ["src/healthcare", "src/data/healthcare.js"] },
   ...INDUSTRIES.map((d) => ({
     path: `/industries/${d.slug}/`,
     ...(INDUSTRY_SEO[d.slug] ?? industryFallback(d)),
     trail: [{ label: "Industries", to: "/#industries" }, { label: d.tab }],
-    sources: ["src/pages/IndustryPage.jsx", "src/data.js"],
+    sources: d.slug === "healthcare" ? ["src/healthcare", "src/data/healthcare.js"] : ["src/pages/IndustryPage.jsx", "src/data.js"],
   })),
 ];
 

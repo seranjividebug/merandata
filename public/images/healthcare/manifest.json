@@ -1,0 +1,95 @@
+[
+  {
+    "name": "hero",
+    "width": 2560,
+    "height": 1440,
+    "ratio": 1.7778,
+    "widths": [
+      640,
+      1280,
+      1920,
+      2560
+    ],
+    "alt": "Bright curved glass-walled hospital corridor with pale floors and teal waiting chairs",
+    "focal": "70% 55%"
+  },
+  {
+    "name": "clinician-tablet",
+    "width": 1920,
+    "height": 1080,
+    "ratio": 1.7778,
+    "widths": [
+      640,
+      1280,
+      1920
+    ],
+    "alt": "Two clinicians in white coats reviewing information on a tablet together",
+    "focal": "50% 40%"
+  },
+  {
+    "name": "pharmacy",
+    "width": 1920,
+    "height": 1280,
+    "ratio": 1.5,
+    "widths": [
+      640,
+      1280,
+      1920
+    ],
+    "alt": "Pharmacist in a white coat reaching for a medication box on a stocked pharmacy shelf",
+    "focal": "45% 40%"
+  },
+  {
+    "name": "lab-automation",
+    "width": 1920,
+    "height": 1280,
+    "ratio": 1.5,
+    "widths": [
+      640,
+      1280,
+      1920
+    ],
+    "alt": "White robotic arm inside a circular automated storage room lined with lit shelving",
+    "focal": "50% 55%"
+  },
+  {
+    "name": "data-centre",
+    "width": 1920,
+    "height": 1080,
+    "ratio": 1.7778,
+    "widths": [
+      640,
+      1280,
+      1920
+    ],
+    "alt": "Bright data centre hall with raised white floor, server cabinets and overhead cabling",
+    "focal": "55% 50%"
+  },
+  {
+    "name": "cta",
+    "width": 2560,
+    "height": 1439,
+    "ratio": 1.779,
+    "widths": [
+      640,
+      1280,
+      1920,
+      2560
+    ],
+    "alt": "Aerial view of a modern white hospital building surrounded by forest in evening light",
+    "focal": "55% 55%"
+  },
+  {
+    "name": "team-review",
+    "width": 1920,
+    "height": 1024,
+    "ratio": 1.875,
+    "widths": [
+      640,
+      1280,
+      1920
+    ],
+    "alt": "Small team gathered around a pinboard in a sunlit modern office, one taking notes on a tablet",
+    "focal": "50% 40%"
+  }
+]

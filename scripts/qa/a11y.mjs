@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { launch, BASE } from "./common.mjs";
 
 const AXE = readFileSync("node_modules/axe-core/axe.min.js", "utf8");
-const PAGES = ["/", "/qlik/", "/contact/", "/privacy/", "/services/consulting-delivery/", "/services/ai-solutions/", "/services/data-engineering-analytics/", "/industries/healthcare/", "/no-such-page/"];
+const PAGES = ["/", "/qlik/", "/contact/", "/privacy/", "/services/consulting-delivery/", "/services/ai-solutions/", "/services/data-engineering-analytics/", "/industries/healthcare/", "/solutions/hc-insights/", "/no-such-page/"];
 const b = await launch();
 let fails = 0;
 for (const [w, h, mobile] of [[412, 823, true], [820, 1100, true], [1440, 900, false]]) {

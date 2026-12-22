@@ -4,7 +4,7 @@ import { go, isPlainClick, scrollToEl } from "./utils";
 import { interestForServicePath } from "./services";
 
 /** The service of interest implied by the page a contact link sits on (null on pages with no single service). */
-export const interestForPath = (pathname) => (/^\/qlik(\/|$)/.test(pathname) ? "qlik" : /^\/industries\/healthcare(\/|$)/.test(pathname) ? "healthcare" : interestForServicePath(pathname));
+export const interestForPath = (pathname) => (/^\/qlik(\/|$)/.test(pathname) ? "qlik" : /^\/(industries\/healthcare|solutions\/hc-insights)(\/|$)/.test(pathname) ? "healthcare" : interestForServicePath(pathname));
 
 /**
  * Link props for a section of the home page that work from any route.

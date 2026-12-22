@@ -7,6 +7,7 @@ import { COMPANY, knowsAbout, socialProfiles } from "./company";
 import { QLIK_JOURNEY, QLIK_OFFERINGS } from "./qlikData";
 import { SITE, absoluteUrl, canonicalUrl, seoFor } from "./seo";
 import { SERVICE_PAGES, servicePath } from "./services";
+import { HC_INSIGHTS_PATH, HC_PATH, SUMMARIES } from "./data/healthcare";
 
 const slug = (s) => s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const ORG_ID = `${SITE.url}/#organization`;
@@ -147,6 +148,8 @@ export function schemaFor(path) {
   if (path === "/") graph.push(...homeServices());
   const sp = servicePageService(path);
   if (sp) graph.push(sp);
+  if (path === HC_PATH) graph.push({ ...service("healthcare", "Healthcare data, AI and analytics", SUMMARIES.industry, canonicalUrl(path)), serviceType: "Healthcare data and analytics consulting", audience: { "@type": "Audience", audienceType: "Healthcare providers, payers and pharma" } });
+  if (path === HC_INSIGHTS_PATH) graph.push({ ...service("hc-insights", "HC Insights", SUMMARIES.hcInsights, canonicalUrl(path)), serviceType: "Healthcare data integration, analytics and reporting platform" });
   if (path === "/qlik/") graph.push(...qlikServices(), caseStudyList());
   if (page.faqs?.length) graph.push(faqPage(path, page.faqs));
   return clean({ "@context": "https://schema.org", "@graph": graph });

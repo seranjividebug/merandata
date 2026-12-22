@@ -16,6 +16,7 @@ export const SEARCH_INDEX = [
   ...SERVICES.map((s) => ({ title: s.title, group: "Services", path: s.href ?? "/", hash: s.href ? undefined : "services", keywords: [s.tagline, s.short, ...s.items].join(" ") })),
   ...SERVICE_PAGES.flatMap((p) => p.sections.flatMap((s) => s.cards.map((c) => ({ title: c.title, group: p.title, path: servicePath(p), hash: s.id, keywords: [c.desc, ...c.bullets].join(" ") })))),
   ...INDUSTRIES.map((d) => ({ title: d.tab, group: "Industries", path: "/industries/" + d.slug + "/", keywords: [d.cardTitle, d.cardDesc, d.tagline].filter(Boolean).join(" ") })),
+  { title: "HC Insights", group: "Solutions", path: "/solutions/hc-insights/", keywords: "healthcare data analytics platform power bi dashboards ssis etl ods 340b fpar regulatory reporting pharmacy clinical financial" },
   { title: "Contact", group: "Company", path: "/contact/", keywords: "contact get in touch let's talk enquiry email consultation" },
   { title: "Privacy Policy", group: "Company", path: "/privacy/", keywords: "privacy policy personal data contact details enquiry" },
   { title: "Qlik Center of Excellence", group: "Qlik", path: "/qlik/", keywords: "qlik sense talend data integration analytics ai platform" },

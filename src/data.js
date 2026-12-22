@@ -14,6 +14,12 @@ export const NAV = [
 ];
 export const HEADER_NAV = NAV;
 
+/** Header "Solutions" dropdown: the home-page solutions section, then the solution pages. */
+export const SOLUTION_MENU = [
+  { label: "All solutions", to: "/#solutions" },
+  { label: "HC Insights", to: "/solutions/hc-insights/" },
+];
+
 export const HIGHLIGHTS = [
   { icon: "bi", title: "Qlik", suffix: "Center of Excellence", href: "/qlik/", desc: "Deliver greater value with our Qlik-focused expertise across a complete portfolio of modern Data Integration, Data Fabric, Agentic Architecture, AI and Analytics platform" },
   { icon: "ai", title: "AI", tag: "AI-Driven Solutions & Services", desc: "Build intelligent business solutions using AI, machine learning, automation and advanced AI-powered technologies." },
