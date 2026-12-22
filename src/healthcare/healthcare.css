@@ -767,3 +767,38 @@ span.hc-rail-btn{cursor:default}
 .hc-reel-ctl .hc-rail{margin-right:10px}
 @media (max-width:640px){.hc-reel-ctl .hc-rail{display:none}}
 @media (prefers-reduced-motion:reduce){.hc-rail-btn,.hc-rail-names span{transition:none}.hc-rail-btn.is-active{transform:none}.hc-rail-btn::before{display:none}}
+
+/* ===== HERO: same structure as the /qlik hero (.qhero), soft visual in the right column ===== */
+.hc .qhero.hc-qhero{max-height:none;min-height:0}
+.hc-qhero .hc-qhero-copy{min-width:0}
+.hcv{position:relative;justify-self:center;width:100%;max-width:580px;aspect-ratio:1.12;--mx:0;--my:0}
+.hcv--panel{aspect-ratio:1.5;max-width:540px}
+.hcv-glow{position:absolute;inset:-8% -6%;z-index:0;pointer-events:none;background:radial-gradient(52% 50% at 46% 58%,color-mix(in srgb,var(--plum-2) 38%,transparent),transparent 72%),radial-gradient(34% 34% at 62% 30%,color-mix(in srgb,var(--orchid) 16%,transparent),transparent 72%)}
+.hcv-par{position:absolute;z-index:1;transform:translate3d(calc(var(--mx) * var(--px,6px)),calc(var(--my) * var(--py,6px)),0);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.hcv-par-hub{left:0;bottom:0;width:88%;--px:-4px;--py:-4px}
+.hcv-par-card{right:0;top:0;width:56%;z-index:2;--px:6px;--py:6px}
+.hcv--panel .hcv-par-card{position:absolute;inset:0;width:100%}
+.hcv-hub img,.hcv-hub picture{display:block;width:100%;height:auto}
+.hcv-card svg,.hcv-panel svg{display:block;width:100%;height:auto;filter:drop-shadow(0 24px 40px color-mix(in srgb,var(--navy) 55%,transparent))}
+.is-motion .hcv-float,.hc .hcv-float{animation:hcv-float 9s ease-in-out infinite}
+.hcv-card.hcv-float{animation-duration:11s;animation-delay:-4s}
+@keyframes hcv-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.hcv-glow{animation:hcv-glow 7s ease-in-out infinite}
+@keyframes hcv-glow{0%,100%{opacity:.7}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.hcv-float,.hcv-glow{animation:none!important}.hcv-par{transition:none}}
+@media (min-width:1024px) and (min-height:480px){
+  .hc .qhero.hc-qhero{min-height:var(--fit);display:flex;align-items:center;padding:var(--vpad) 0 calc(var(--vpad) + var(--fab))}
+  .hc-qhero .wrap{width:100%}
+  .hcv{justify-self:end;max-width:min(580px,calc((var(--fit) - 2 * var(--vpad) - var(--fab)) * 1.12))}
+  .hcv--panel{max-width:min(540px,calc((var(--fit) - 2 * var(--vpad) - var(--fab)) * 1.5))}
+}
+@media (max-width:1023px){
+  .hcv{max-width:460px;margin:4px auto 0}
+  .hcv--panel{max-width:460px}
+}
+@media (max-width:640px){
+  .hcv{max-width:340px;aspect-ratio:.98}
+  .hcv--hub .hcv-par-hub{width:84%;bottom:auto;top:0}
+  .hcv--hub .hcv-par-card{width:72%;top:auto;bottom:0}
+  .hcv--panel{aspect-ratio:1.5}
+}

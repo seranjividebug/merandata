@@ -7,11 +7,12 @@ import { CTA, ENGAGEMENT, HERO, HC_INSIGHTS_PATH, LEADERS, OUTCOMES, PROBLEM, ST
 import { CARD_VISUALS, HandoffNode } from "./problemVisuals";
 import { Photo } from "./kit";
 import CaseReel from "./caseReel";
+import HcHeroShell, { HubVisual } from "./hero";
 import IconRail from "./iconRail";
 
 const PROBLEM_ICONS = ["systems", "sheet", "pins", "calendar"];
 import { IMAGES } from "./images";
-import { Dashboard, HeroCard } from "./visuals";
+import { Dashboard } from "./visuals";
 import { HC } from "../data/healthcare";
 
 const Head2 = ({ id, eyebrow, title, intro, light }) => (
@@ -27,26 +28,14 @@ export { Head2 };
 /* 1 HERO */
 export function IndustryHero() {
   const link = useSectionLink();
-  const im = IMAGES.hero;
   return (
-    <section className="hc-hero" data-hero aria-labelledby="hc-h1">
-      <div className="hc-hero-bg" aria-hidden="true">
-        <div className="hc-zoom" data-zoom><Photo name="hero" widths={im.widths} ratio={im.ratio} sizes="(max-width:700px) 450vw, 100vw" alt="" eager style={{ objectPosition: im.focal }} /></div>
-        <div className="hc-scrim hc-scrim-art" />
-      </div>
-      <div className="wrap hc-hero-in">
-        <div className="hc-hero-copy">
-          <p className="hc-label">{HERO.label}</p>
-          <h1 id="hc-h1">{HERO.h1}</h1>
-          <p className="hc-sub">{HERO.sub}</p>
-          <div className="hc-btns">
-            <AnimatedButton variant="light" shine {...link("contact", undefined, "healthcare")}>Talk to Our Team</AnimatedButton>
-            <AnimatedButton variant="ghost" to={HC_INSIGHTS_PATH}>Explore HC Insights</AnimatedButton>
-          </div>
-        </div>
-        <div className="hc-hero-card" data-parallax="-10" aria-hidden="true"><HeroCard /></div>
-      </div>
-    </section>
+    <HcHeroShell
+      id="hc-h1" label={HERO.label} h1={HERO.h1} sub={HERO.sub} visual={<HubVisual />}
+      buttons={<>
+        <AnimatedButton shine className="hero-btn" {...link("contact", undefined, "healthcare")}>Talk to Our Team</AnimatedButton>
+        <AnimatedButton variant="ghost" className="hero-btn" to={HC_INSIGHTS_PATH}>Explore HC Insights</AnimatedButton>
+      </>}
+    />
   );
 }
 

@@ -5,34 +5,21 @@ import { Breadcrumb } from "../components/QlikBits";
 import { useSectionLink } from "../nav";
 import { seoFor } from "../seo";
 import { ACCELERATORS, CAPABILITIES, HC, HC_INSIGHTS_PATH, OFFERINGS } from "../data/healthcare";
-import { Photo } from "./kit";
-import { IMAGES } from "./images";
-import { CapArt, PlatformPanel } from "./visuals";
+import { CapArt } from "./visuals";
+import HcHeroShell, { PanelVisual } from "./hero";
 import { Head2 } from "./sections";
 
 export function HcHero() {
   const link = useSectionLink();
-  const im = IMAGES["data-centre"];
   return (
-    <section className="hc-hero hc-hero-hc" data-hero aria-labelledby="hci-h1">
-      <div className="hc-hero-bg" aria-hidden="true">
-        <Photo name="data-centre" widths={im.widths} ratio={im.ratio} sizes="100vw" eager style={{ objectPosition: im.focal }} />
-        <div className="hc-scrim hc-scrim-solid" />
-      </div>
-      <div className="wrap hc-hero-in">
-        <div className="hc-hero-copy">
-          <Breadcrumb trail={seoFor(HC_INSIGHTS_PATH).trail} />
-          <p className="hc-label">{HC.label}</p>
-          <h1 id="hci-h1" className="hc-h1-md">{HC.h1}</h1>
-          <p className="hc-sub">{HC.text}</p>
-          <div className="hc-btns">
-            <AnimatedButton variant="light" shine {...link("contact", undefined, "healthcare")}>Talk to Our Team</AnimatedButton>
-            <AnimatedButton variant="ghost" href="#capabilities">Explore Capabilities</AnimatedButton>
-          </div>
-        </div>
-        <div className="hc-hero-panel" data-parallax="-8" aria-hidden="true"><PlatformPanel labels={HC.panel} core={HC.panelCore} /></div>
-      </div>
-    </section>
+    <HcHeroShell
+      id="hci-h1" crumbs={<Breadcrumb trail={seoFor(HC_INSIGHTS_PATH).trail} />} label={HC.label} h1={HC.h1} sub={HC.text}
+      visual={<PanelVisual labels={HC.panel} core={HC.panelCore} />}
+      buttons={<>
+        <AnimatedButton shine className="hero-btn" {...link("contact", undefined, "healthcare")}>Talk to Our Team</AnimatedButton>
+        <AnimatedButton variant="ghost" className="hero-btn" href="#capabilities">Explore Capabilities</AnimatedButton>
+      </>}
+    />
   );
 }
 
