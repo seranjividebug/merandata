@@ -186,37 +186,9 @@
 .is-motion .hc-pcard:not(.is-play) .pv-loc .drop{transform:translateY(-22px);opacity:0}
 .is-motion .hc-pcard:not(.is-play) .pv-loc .chart,.is-motion .hc-pcard:not(.is-play) .pv-loc .ln{opacity:0}
 .is-motion .hc-pcard:not(.is-play) .pv-loc .bar{transform:scaleY(0)}
-/* PROBLEM on a light band: the cards and visuals are recoloured with the site's light tokens */
-.hc-problem{--on-dark:var(--plum-2)}
-.hc-prob-pin{background:transparent}
-.hc .hc-problem-title,.hc-prob-count b,.hc-pcard p,.hc-prob-end p{color:var(--ink)}
-.hc-prob-support,.hc-prob-count{color:var(--muted)}
-.hc-prob-bar,.hc-prob-dots span{background:var(--line)}
-.hc-prob-dots span.is-on{background:var(--hc)}
-.hc-pcard{background:var(--paper);border-color:var(--line);box-shadow:0 18px 40px -22px color-mix(in srgb,var(--navy) 28%,transparent),0 2px 6px -2px color-mix(in srgb,var(--navy) 12%,transparent)}
-.hc-pcard-dim{background:var(--mist)}
-.hc-problem .pv .b{fill:color-mix(in srgb,var(--plum-2) 7%,transparent);stroke:color-mix(in srgb,var(--plum-2) 30%,transparent)}
-.hc-problem .pv .b3{fill:color-mix(in srgb,var(--plum-2) 10%,transparent);stroke:color-mix(in srgb,var(--plum-2) 30%,transparent)}
-.hc-problem .pv .hole,.hc-problem .pv-hand .hole{fill:var(--paper)}
-.hc-problem .pv .lbl{fill:var(--muted)}
-.hc-problem .pv .lbl-c,.hc-problem .pv .coin{fill:var(--ink)}
-.hc-problem .pv-systems .hl{stroke:var(--paper)}
-.hc-problem .pv-manual .cell,.hc-problem .pv-dead .hdr{stroke:color-mix(in srgb,var(--plum-2) 30%,transparent)}
-.hc-problem .pv-manual .ptr-f{stroke:var(--paper)}
-.hc-problem .pv-manual .clk{fill:var(--paper)}
-.hc-problem .pv-dead .dc{fill:color-mix(in srgb,var(--plum-2) 10%,transparent)}
-.hc-problem .pv-dead .edge{stroke:color-mix(in srgb,var(--plum-2) 35%,transparent)}
-.hc-problem .pv-dead .dl{stroke:color-mix(in srgb,var(--plum-2) 35%,transparent)}
-.hc-problem .pv-dead .ck,.hc-problem .pv-hand .ck{stroke:var(--paper)}
-.hc-problem .pv-hand .halo{fill:color-mix(in srgb,var(--plum-2) 14%,transparent)}
-.hc-problem .pv-hand .core-i{fill:var(--paper)}
-.hc-problem .pv-hand .am{fill:color-mix(in srgb,var(--plum-2) 22%,transparent)}
-/* ENGAGEMENT on a dark band */
-.hc-eng .hc-timeline::before{background:var(--navy-line)}
-.hc-eng .hc-dot{background:var(--night)}
-.hc-eng .hc-timeline h3{color:#fff}
-.hc-eng .hc-timeline li p:last-child{color:var(--on-night-mut)}
-@media (max-width:640px){.hc-eng .hc-timeline{border-left-color:var(--navy-line)}}
+.hc-problem-photo{position:absolute;inset:0 0 0 45%;z-index:-1;opacity:.28;-webkit-mask-image:linear-gradient(90deg,transparent,var(--navy) 60%);mask-image:linear-gradient(90deg,transparent,var(--navy) 60%)}
+.hc-problem-photo{overflow:hidden;contain:layout paint}.hc-problem-photo picture{position:absolute;inset:0;display:block}.hc-problem-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (max-width:699px){.hc-problem-photo{inset:0;opacity:.16}}
 
 /* HOW IT WORKS: the pinned 3D story. Static by default (text list with a poster per stage); pinned when JS motion is on. */
 .hc3d{position:relative;background:var(--night);color:var(--on-night)}
@@ -228,9 +200,6 @@
 .hc3d-body{position:relative;margin-top:clamp(28px,4vw,48px)}
 .hc3d-list{display:grid;gap:clamp(28px,4vw,44px)}
 .hc3d-list>li{display:grid;grid-template-columns:auto 1fr;gap:6px clamp(16px,3vw,32px);align-items:start}
-.hc3d-list>li>*{grid-column:2;min-width:0}
-.hc3d-list>li>.hc3d-n{grid-column:1;grid-row:1/span 5}
-.hc3d-list>li>.hc3d-li-poster{grid-column:1/-1}
 .hc3d-n{font-size:clamp(44px,6vw,84px);font-weight:200;line-height:1;letter-spacing:-.04em;color:var(--hc)}
 .hc3d h3{font-size:clamp(22px,2.4vw,32px);letter-spacing:-.02em}
 .hc3d-list p{color:var(--on-night-mut);margin-top:8px;max-width:52ch}
@@ -253,7 +222,6 @@
 .is-pinned3d .hc3d-head h2{font-size:clamp(24px,2.5vw,34px);margin-top:8px}
 .is-pinned3d .hc3d-intro{font-size:14.5px;margin-top:10px;max-width:none}
 .is-pinned3d .hc3d-body{margin-top:22px;padding-top:20px;border-top:1px solid var(--navy-line);display:grid;grid-template-columns:minmax(0,1fr) 14px;gap:16px}
-.is-pinned3d .hc3d-list>li>*,.is-pinned3d .hc3d-list>li>.hc3d-n{grid-column:auto;grid-row:auto}
 .is-pinned3d .hc3d-list{display:grid;gap:0}
 .is-pinned3d .hc3d-list>li{grid-area:1/1;grid-template-columns:1fr;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease,visibility 0s linear .5s}
 .is-pinned3d .hc3d-list>li.is-active{opacity:1;visibility:visible;transform:none;transition:opacity .5s ease,transform .5s ease}
@@ -281,7 +249,7 @@
   .is-pinned3d .hc-chips{display:none}
   .is-pinned3d .hc3d-shade{background:linear-gradient(0deg,color-mix(in srgb,var(--navy) 70%,transparent) 0%,transparent 55%)}
 }
-@media (max-width:699px){.hc3d-list>li{grid-template-columns:1fr}.hc3d-list>li>*,.hc3d-list>li>.hc3d-n{grid-column:auto;grid-row:auto}}
+@media (max-width:699px){.hc3d-list>li{grid-template-columns:1fr}}
 /* STORY */
 .hc-story{background:var(--night);color:var(--on-night);position:relative}
 .hc-story-pin{padding:var(--band) 0;background:var(--night)}

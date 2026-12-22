@@ -25,7 +25,7 @@ if (mode === "shots" || mode === "posters" || mobile) {
   const stages = [["01-sources", 0.1], ["02-integration", 0.3], ["03-hub", 0.5], ["04-model", 0.7], ["05-analytics", 0.96]];
   for (const [n, f] of stages) {
     await go(f); await sleep(4500);
-    if (mode === "posters") { await p.addStyleTag({ content: ".hc3d-wrap,.hc3d-shade,.hc3d-posters{display:none!important}" }); await p.evaluate(() => document.querySelectorAll("body *").forEach((e) => { if (getComputedStyle(e).position === "fixed" && !e.closest(".hc3d")) e.style.display = "none"; })); await sleep(600); }
+    if (mode === "posters") { await p.addStyleTag({ content: ".hc3d-panel,.hc3d-head,.hc3d-shade,.hc3d-posters{visibility:hidden!important}" }); }
     const r = await p.evaluate(() => { const b = document.querySelector(".hc3d-pin").getBoundingClientRect(); return { x: 0, y: Math.max(0, b.top), width: innerWidth, height: Math.min(b.height, innerHeight - Math.max(0, b.top)) }; });
     await p.screenshot({ clip: r, path: `${out}/${mobile ? "390" : mode === "posters" ? "poster" : "1440"}-${n}.jpg`, type: "jpeg", quality: 88 });
     console.log("shot", n);

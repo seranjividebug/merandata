@@ -49,11 +49,12 @@ export function IndustryHero() {
 /* 2 PROBLEM */
 export function ProblemBand() {
   return (
-    <section className="hc-light hc-mist hc-problem" aria-labelledby="hc-problem-h" data-problem>
+    <section className="hc-dark hc-problem" aria-labelledby="hc-problem-h" data-problem>
       <div className="hc-prob-pin">
+        <div className="hc-problem-photo" aria-hidden="true"><Photo name="pharmacy" widths={IMAGES.pharmacy.widths} ratio={IMAGES.pharmacy.ratio} sizes="(min-width:1024px) 50vw, 100vw" style={{ objectPosition: IMAGES.pharmacy.focal }} /></div>
         <div className="wrap hc-prob-grid">
           <div className="hc-prob-left">
-            <p className="hc-eyebrow">The problem</p>
+            <p className="hc-eyebrow on-dark">The problem</p>
             <h2 id="hc-problem-h" className="hc-problem-title">{PROBLEM.title}</h2>
             <p className="hc-prob-support">{PROBLEM.support}</p>
             <div className="hc-prob-progress" aria-hidden="true">
@@ -197,9 +198,9 @@ export function ProvenOutcomes() {
 /* 7 HOW WE WORK */
 export function Engagement() {
   return (
-    <section className="hc-dark hc-eng" aria-labelledby="hc-eng-h">
+    <section className="hc-light" aria-labelledby="hc-eng-h">
       <div className="wrap">
-        <Head2 id="hc-eng-h" eyebrow="Engagement" title={ENGAGEMENT.title} intro={ENGAGEMENT.intro} light />
+        <Head2 id="hc-eng-h" eyebrow="Engagement" title={ENGAGEMENT.title} intro={ENGAGEMENT.intro} />
         <ol className="hc-timeline">
           {ENGAGEMENT.models.map((m) => (
             <li key={m.n} data-reveal>

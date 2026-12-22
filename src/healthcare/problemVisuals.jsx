@@ -25,7 +25,7 @@ export function VisualSystems() {
     <Pv kind="systems" vb="0 0 400 140"><g transform="translate(40 0)">
       <defs>
         <linearGradient id="pvg-sys" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style={{ stopColor: "var(--orchid)" }} /><stop offset="1" style={{ stopColor: "var(--on-dark)" }} /></linearGradient>
-        <linearGradient id="pvf-sys" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style={{ stopColor: "var(--plum-2)", stopOpacity: 0.16 }} /><stop offset="1" style={{ stopColor: "var(--plum-2)", stopOpacity: 0.05 }} /></linearGradient>
+        <linearGradient id="pvf-sys" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style={{ stopColor: "var(--plum-2)", stopOpacity: 0.55 }} /><stop offset="1" style={{ stopColor: "var(--indigo)", stopOpacity: 0.35 }} /></linearGradient>
       </defs>
       <g className="links">
         <path className="dash" d="M68 62 Q98 46 134 46" /><path className="dash" d="M186 46 Q222 46 252 62" /><path className="dash" d="M62 100 Q160 134 258 100" />
@@ -53,7 +53,7 @@ export function VisualManual() {
     <Pv kind="manual" vb="0 0 400 140">
       <defs>
         <linearGradient id="pvg-man" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style={{ stopColor: "var(--orchid)" }} /><stop offset="1" style={{ stopColor: "var(--on-dark)" }} /></linearGradient>
-        <linearGradient id="pvf-man" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style={{ stopColor: "var(--plum-2)", stopOpacity: 0.16 }} /><stop offset="1" style={{ stopColor: "var(--plum-2)", stopOpacity: 0.05 }} /></linearGradient>
+        <linearGradient id="pvf-man" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style={{ stopColor: "var(--plum-2)", stopOpacity: 0.5 }} /><stop offset="1" style={{ stopColor: "var(--indigo)", stopOpacity: 0.3 }} /></linearGradient>
         <linearGradient id="pvc-man" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style={{ stopColor: "var(--orchid)" }} /><stop offset="1" style={{ stopColor: "var(--on-dark)" }} /></linearGradient>
         <linearGradient id="pvl-man" gradientUnits="userSpaceOnUse" x1="206" y1="0" x2="290" y2="0"><stop offset="0" style={{ stopColor: "var(--rose)" }} /><stop offset="1" style={{ stopColor: "var(--orchid)" }} /></linearGradient>
       </defs>
@@ -91,7 +91,7 @@ export function VisualLocations() {
     <Pv kind="loc" vb="0 0 400 140">
       <defs>
         <linearGradient id="pvg-loc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style={{ stopColor: "var(--orchid)" }} /><stop offset="1" style={{ stopColor: "var(--on-dark)" }} /></linearGradient>
-        <linearGradient id="pvf-loc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style={{ stopColor: "var(--plum-2)", stopOpacity: 0.16 }} /><stop offset="1" style={{ stopColor: "var(--plum-2)", stopOpacity: 0.05 }} /></linearGradient>
+        <linearGradient id="pvf-loc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style={{ stopColor: "var(--plum-2)", stopOpacity: 0.55 }} /><stop offset="1" style={{ stopColor: "var(--indigo)", stopOpacity: 0.35 }} /></linearGradient>
       </defs>
       <g className="links">
         <path className="dash" d="M114 84 Q136 94 158 92" /><path className="dash" d="M242 92 Q266 92 288 80" />
@@ -143,7 +143,7 @@ export function VisualDeadline() {
     <Pv kind="dead" vb="0 0 400 140">
       <defs>
         <linearGradient id="pvg-dead" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style={{ stopColor: "var(--orchid)" }} /><stop offset="1" style={{ stopColor: "var(--on-dark)" }} /></linearGradient>
-        <linearGradient id="pvf-dead" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style={{ stopColor: "var(--plum-2)", stopOpacity: 0.16 }} /><stop offset="1" style={{ stopColor: "var(--plum-2)", stopOpacity: 0.05 }} /></linearGradient>
+        <linearGradient id="pvf-dead" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style={{ stopColor: "var(--plum-2)", stopOpacity: 0.5 }} /><stop offset="1" style={{ stopColor: "var(--indigo)", stopOpacity: 0.3 }} /></linearGradient>
         <linearGradient id="pvc-dead" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style={{ stopColor: "var(--plum-2)" }} /><stop offset="1" style={{ stopColor: "var(--orchid)" }} /></linearGradient>
         <linearGradient id="pva-dead" gradientUnits="userSpaceOnUse" x1="204" y1="0" x2="244" y2="0"><stop offset="0" style={{ stopColor: "var(--plum-2)" }} /><stop offset="1" style={{ stopColor: "var(--rose)" }} /></linearGradient>
       </defs>
@@ -182,7 +182,7 @@ export function HandoffNode() {
     <svg className="pv pv-hand" viewBox="0 0 400 190" aria-hidden="true" focusable="false" role="presentation">
       <defs>
         <linearGradient id="pvg-hand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style={{ stopColor: "var(--orchid)" }} /><stop offset="1" style={{ stopColor: "var(--on-dark)" }} /></linearGradient>
-        <linearGradient id="pvf-hand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style={{ stopColor: "var(--plum-2)", stopOpacity: 0.16 }} /><stop offset="1" style={{ stopColor: "var(--plum-2)", stopOpacity: 0.05 }} /></linearGradient>
+        <linearGradient id="pvf-hand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style={{ stopColor: "var(--plum-2)", stopOpacity: 0.55 }} /><stop offset="1" style={{ stopColor: "var(--indigo)", stopOpacity: 0.35 }} /></linearGradient>
       </defs>
       {links.map((d, i) => <path key={i} className="ln-h" d={d} />)}
       <g className="core">
