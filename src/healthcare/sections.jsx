@@ -7,7 +7,7 @@ import { CTA, ENGAGEMENT, HERO, HC_INSIGHTS_PATH, LEADERS, OUTCOMES, PROBLEM, ST
 import { CARD_VISUALS, HandoffNode } from "./problemVisuals";
 import { Photo } from "./kit";
 import { IMAGES } from "./images";
-import { Dashboard, HeroCard, PlatformPanel } from "./visuals";
+import { Dashboard, HeroCard } from "./visuals";
 import { HC } from "../data/healthcare";
 
 const Head2 = ({ id, eyebrow, title, intro, light }) => (
@@ -129,7 +129,7 @@ export function HcTeaser() {
   return (
     <section className="hc-dark hc-teaser" aria-labelledby="hc-teaser-h">
       <div className="wrap hc-split">
-        <div className="hc-teaser-viz" data-parallax="-6" aria-hidden="true"><PlatformPanel labels={HC.panel} core={HC.panelCore} /></div>
+        <div className="hc-teaser-viz hc-teaser-img" data-parallax="-6"><Photo name="platform" widths={IMAGES.platform.widths} ratio={IMAGES.platform.ratio} sizes="(min-width:1024px) 46vw, 100vw" alt="Unified Data Platform at the centre, connected to Healthcare Data Integration, Analytics Engine, Reporting and Insights, and Trusted Data Foundation" /></div>
         <div>
           <p className="hc-eyebrow on-dark">Solution</p>
           <span className="hc-rule" aria-hidden="true" />
