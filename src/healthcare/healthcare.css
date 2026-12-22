@@ -802,3 +802,9 @@ span.hc-rail-btn{cursor:default}
   .hcv--hub .hcv-par-card{width:72%;top:auto;bottom:0}
   .hcv--panel{aspect-ratio:1.5}
 }
+
+/* hub only: centred, no dashboard card */
+.hcv--hub{aspect-ratio:1.2}
+.hcv--hub .hcv-par-hub{left:50%;bottom:auto;top:50%;width:100%;margin:0;translate:-50% -50%}
+@media (min-width:1024px) and (min-height:480px){.hcv--hub{max-width:min(560px,calc((var(--fit) - 2 * var(--vpad) - var(--fab)) * 1.2))}}
+@media (max-width:640px){.hcv--hub{aspect-ratio:1.2}.hcv--hub .hcv-par-hub{width:100%;top:50%;bottom:auto}}

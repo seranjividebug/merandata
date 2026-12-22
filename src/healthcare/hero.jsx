@@ -2,7 +2,7 @@
 import { useEffect, useRef } from "react";
 import { Photo } from "./kit";
 import { IMAGES } from "./images";
-import { HeroCard, PlatformPanel } from "./visuals";
+import { PlatformPanel } from "./visuals";
 
 const MAX_SHIFT = 1; // the CSS multiplies this by 6px at most
 
@@ -30,7 +30,7 @@ function useParallax(boxRef) {
   }, [boxRef]);
 }
 
-/** Industry page visual: the glowing data hub with the sample executive dashboard overlapping it. */
+/** Industry page visual: the glowing data hub on its own. */
 export function HubVisual() {
   const ref = useRef(null);
   useParallax(ref);
@@ -39,7 +39,6 @@ export function HubVisual() {
     <div className="hcv hcv--hub" ref={ref} aria-hidden="true">
       <div className="hcv-glow" />
       <div className="hcv-par hcv-par-hub"><div className="hcv-float hcv-hub"><Photo name="hero-hub" widths={im.widths} ratio={im.ratio} sizes="(min-width:1024px) 34vw, 80vw" eager /></div></div>
-      <div className="hcv-par hcv-par-card"><div className="hcv-float hcv-card"><HeroCard /></div></div>
     </div>
   );
 }
