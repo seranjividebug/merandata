@@ -4,6 +4,9 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { IMG_DIR, STORY } from "../../data/healthcare";
 import { story3d } from "./state";
+import IconRail from "../iconRail";
+
+const STAGE_ICONS = ["sources", "merge", "hub", "cube", "bars"];
 
 const Scene = lazy(() => import("./StoryScene"));
 const SLUGS = ["sources", "integration", "hub", "model", "analytics"];
@@ -76,7 +79,7 @@ export default function DataStory3D() {
                   </li>
                 ))}
               </ol>
-              <ol className="hc3d-rail" aria-hidden="true">{STORY.stages.map((s, i) => <li key={s.id} data-rail-step className={i === 0 ? "is-active" : undefined}><i /></li>)}</ol>
+              <IconRail vertical onDark small className="hc3d-rail" active={0} items={STORY.stages.map((s, i) => ({ label: s.name || s.title || s.id, icon: STAGE_ICONS[i] }))} />
             </div>
           </div>
         </div>

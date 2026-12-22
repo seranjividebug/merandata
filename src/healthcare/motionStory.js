@@ -16,13 +16,20 @@ export function problemMotion(gsap, ScrollTrigger, mm, root) {
   const cards = gsap.utils.toArray("[data-pcard]", sec);
   const dims = cards.map((c) => c.querySelector(".hc-pcard-dim"));
   const play = (c) => c.classList.add("is-play");
+  const rail = sec.querySelector("[data-rail]");
+  const btns = gsap.utils.toArray("[data-rail-btn]", sec);
+  const names = gsap.utils.toArray("[data-rail-name]", sec);
+  // one place that draws the rail: f = how far the line is filled (0..1), i = the active problem
+  const paint = (i, f) => {
+    rail.style.setProperty("--f", f.toFixed(4));
+    btns.forEach((b, k) => { b.classList.toggle("is-done", k < i); b.classList.toggle("is-active", k === i); if (k === i) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
+    names.forEach((n, k) => n.classList.toggle("is-on", k === Math.min(i, names.length - 1)));
+  };
 
   mm.add("(min-width: 1024px) and (hover: hover)", () => {
     const pin = sec.querySelector(".hc-prob-pin");
     const end = sec.querySelector("[data-prob-end]");
     const nodes = gsap.utils.toArray(".hn", end);
-    const bar = sec.querySelector("[data-prob-bar]");
-    const now = sec.querySelector("[data-prob-now]");
     const L = 1.2; // timeline units between two cards
     sec.classList.add("is-stack");
     gsap.set(cards.slice(1), { yPercent: 112, opacity: 0 });
@@ -49,36 +56,61 @@ export function problemMotion(gsap, ScrollTrigger, mm, root) {
     tl.to(end.querySelectorAll(".ln-h,.core"), { opacity: 1, duration: 0.5, ease: "none" }, H + 0.8);
     tl.to(end.querySelector("p"), { opacity: 1, y: 0, duration: 0.6 }, H + 1);
     tl.to({}, { duration: 0.5 }); // hold the finished picture for a beat
-    tl.fromTo(bar, { scaleX: 0.04 }, { scaleX: 1, duration: tl.duration(), ease: "none" }, 0);
-    let shown = 0;
+    // The rail reads the same timeline as the cards: card i is fully in at t = L*i (it slides during the 0.8 before), so the line
+    // reaches icon i exactly then, and the active icon is the card that has more than half arrived.
+    const N = cards.length, SLIDE = 0.8;
+    const fillAt = (t) => { let f = 0; for (let i = 1; i < N; i++) f += Math.min(1, Math.max(0, (t - (L * i - SLIDE)) / SLIDE)); return f / (N - 1); };
+    const activeAt = (t) => { let a = 0; for (let i = 1; i < N; i++) if (t >= L * i - SLIDE / 2) a = i; return a; };
+    sec.__snapFrac = [...cards.map((_, i) => (L * i) / tl.duration()), (H + 1.2) / tl.duration()];
+    let shown = -1;
+    rail.classList.remove("is-glow");
+    const draw = () => {
+      const t = tl.time(), i = activeAt(t), f = fillAt(t), merged = t >= H + 0.1;
+      if (i !== shown) shown = i;
+      paint(merged ? N : i, f);
+      rail.classList.toggle("is-glow", merged);
+    };
+    const go = (e) => {
+      const b = e.target.closest("[data-rail-btn]"); if (!b) return;
+      const i = btns.indexOf(b); if (i < 0) return;
+      window.scrollTo({ top: st.start + (st.end - st.start) * ((L * i) / tl.duration()), behavior: "smooth" });
+    };
+    rail.addEventListener("click", go);
+    sec.classList.add("is-rail");
     const st = ScrollTrigger.create({
       trigger: sec, start: () => "top top+=" + headH(), end: () => "+=" + Math.round(window.innerHeight * 3.8), pin, anticipatePin: 1, scrub: 0.5, animation: tl, invalidateOnRefresh: true,
-      onUpdate: () => {
-        const t = tl.time();
-        const idx = Math.min(cards.length - 1, Math.max(0, Math.floor((t + 0.5) / L)));
-        if (idx !== shown) { shown = idx; if (now) now.textContent = String(idx + 1).padStart(2, "0"); }
-      },
+      onUpdate: draw,
     });
+    draw();
     return () => {
+      rail.removeEventListener("click", go);
       st.kill(); first.kill(); tl.kill();
-      sec.classList.remove("is-stack");
-      gsap.set([...cards, ...dims, end, ...nodes, bar, ...end.querySelectorAll(".ln-h,.core,p")], { clearProps: "all" });
-      if (now) now.textContent = "01";
+      sec.classList.remove("is-stack", "is-rail"); delete sec.__snapFrac;
+      gsap.set([...cards, ...dims, end, ...nodes, ...end.querySelectorAll(".ln-h,.core,p")], { clearProps: "all" });
+      rail.classList.remove("is-glow"); paint(0, 0);
     };
   });
 
   mm.add("(max-width: 1023px), (hover: none)", () => {
-    const dots = gsap.utils.toArray("[data-prob-dot]", sec);
+    // swipe rail: the icon rail follows whichever card is in view and scrolls the cards when an icon is tapped
+    sec.classList.add("is-rail", "is-swipe");
+    const n = cards.length;
     const io = new IntersectionObserver((entries) => {
       entries.forEach((en) => {
         if (!en.isIntersecting) return;
         play(en.target);
         const i = cards.indexOf(en.target);
-        dots.forEach((d, k) => d.classList.toggle("is-on", k === i));
+        paint(i, i / (n - 1));
       });
     }, { threshold: 0.6 });
     cards.forEach((c) => io.observe(c));
-    return () => io.disconnect();
+    const tap = (e) => {
+      const b = e.target.closest("[data-rail-btn]"); const i = b ? btns.indexOf(b) : -1; if (i < 0) return;
+      cards[i].scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" });
+    };
+    rail.addEventListener("click", tap);
+    paint(0, 0);
+    return () => { io.disconnect(); rail.removeEventListener("click", tap); sec.classList.remove("is-rail", "is-swipe"); };
   });
 }
 
@@ -89,7 +121,7 @@ export function problemMotion(gsap, ScrollTrigger, mm, root) {
 export function story3dMotion(gsap, ScrollTrigger, mm, root) {
   const sec = root.querySelector("[data-story3d]");
   if (!sec) return;
-  const steps = gsap.utils.toArray("[data-step]", sec), rail = gsap.utils.toArray("[data-rail-step]", sec), posters = gsap.utils.toArray(".hc3d-posters [data-poster]", sec);
+  const steps = gsap.utils.toArray("[data-step]", sec), rail = gsap.utils.toArray(".hc3d-rail [data-rail-btn]", sec), railEl = sec.querySelector(".hc3d-rail"), posters = gsap.utils.toArray(".hc3d-posters [data-poster]", sec);
   const setStage = (i) => {
     sec.dataset.stage = i; story3d.stage = i;
     steps.forEach((s, k) => s.classList.toggle("is-active", k === i));
@@ -103,12 +135,14 @@ export function story3dMotion(gsap, ScrollTrigger, mm, root) {
       trigger: sec, start: () => "top top+=" + headH(), end: () => "+=" + Math.round(window.innerHeight * screens), pin: sec.querySelector(".hc3d-pin"), anticipatePin: 1, scrub: true, invalidateOnRefresh: true,
       onUpdate: (s) => {
         story3d.p = s.progress; sec.style.setProperty("--p", s.progress.toFixed(4));
+        // the line reaches icon i exactly when stage i starts (stage i = progress i/5)
+        railEl?.style.setProperty("--f", Math.min(1, (s.progress * steps.length) / Math.max(1, steps.length - 1)).toFixed(4));
         const i = Math.min(steps.length - 1, Math.floor(s.progress * steps.length));
         if (i !== cur) { cur = i; setStage(i); }
       },
     });
     return () => {
-      st.kill(); sec.classList.remove("is-pinned3d"); sec.style.removeProperty("--p"); story3d.p = 0; story3d.sp = 0;
+      st.kill(); sec.classList.remove("is-pinned3d"); sec.style.removeProperty("--p"); railEl?.style.setProperty("--f", "0"); story3d.p = 0; story3d.sp = 0;
       steps.forEach((s, k) => s.classList.toggle("is-active", k === 0)); rail.forEach((s) => s.classList.remove("is-active", "is-done")); posters.forEach((s) => s.classList.remove("is-on"));
     };
   };
@@ -148,7 +182,8 @@ export function snapMotion(gsap, ScrollTrigger, mm, root) {
       root.querySelectorAll(":scope > section, :scope > .pin-spacer > section").forEach((sec) => {
         const pinned = ScrollTrigger.getAll().find((t) => t.pin && (t.pin === sec || sec.contains(t.pin) || t.pin.contains(sec)));
         if (!pinned) { list.push(sec.getBoundingClientRect().top + window.scrollY - hh); return; }
-        const n = sec.matches("[data-delivery]") ? 4 : sec.matches("[data-problem]") ? 4 : 5, mid = sec.matches("[data-delivery]");
+        if (sec.__snapFrac) { sec.__snapFrac.forEach((fr) => list.push(pinned.start + (pinned.end - pinned.start) * fr)); return; }
+        const n = sec.matches("[data-delivery]") ? 4 : 5, mid = sec.matches("[data-delivery]");
         for (let k = 0; k < n; k++) list.push(pinned.start + (pinned.end - pinned.start) * (mid ? (k + 0.5) / n : k / (n - 1)));
       });
       pts = list.sort((a, b) => a - b);

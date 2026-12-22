@@ -7,6 +7,9 @@ import { CTA, ENGAGEMENT, HERO, HC_INSIGHTS_PATH, LEADERS, OUTCOMES, PROBLEM, ST
 import { CARD_VISUALS, HandoffNode } from "./problemVisuals";
 import { Photo } from "./kit";
 import CaseReel from "./caseReel";
+import IconRail from "./iconRail";
+
+const PROBLEM_ICONS = ["systems", "sheet", "pins", "calendar"];
 import { IMAGES } from "./images";
 import { Dashboard, HeroCard } from "./visuals";
 import { HC } from "../data/healthcare";
@@ -57,9 +60,8 @@ export function ProblemBand() {
             <p className="hc-eyebrow">The problem</p>
             <h2 id="hc-problem-h" className="hc-problem-title">{PROBLEM.title}</h2>
             <p className="hc-prob-support">{PROBLEM.support}</p>
-            <div className="hc-prob-progress" aria-hidden="true">
-              <span className="hc-prob-count"><b data-prob-now>01</b> / {String(PROBLEM.statements.length).padStart(2, "0")}</span>
-              <span className="hc-prob-bar"><i data-prob-bar /></span>
+            <div className="hc-prob-progress" data-prob-rail>
+              <IconRail label="Reporting problems" names active={0} onSelect={() => {}} items={PROBLEM.shorts.map((label, i) => ({ label, icon: PROBLEM_ICONS[i] }))} />
             </div>
           </div>
           <div className="hc-prob-right">
@@ -76,9 +78,6 @@ export function ProblemBand() {
                 );
               })}
             </ol>
-            <div className="hc-prob-dots" aria-hidden="true">
-              {PROBLEM.statements.map((s, i) => <span key={s} data-prob-dot className={i === 0 ? "is-on" : undefined} />)}
-            </div>
             <div className="hc-prob-end" data-prob-end>
               <HandoffNode />
               <p>{PROBLEM.handoff}</p>

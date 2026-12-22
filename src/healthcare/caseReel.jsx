@@ -5,6 +5,9 @@ import { OUTCOMES } from "../data/healthcare";
 import { CaseOverlay } from "./caseVisuals";
 import { IMAGES } from "./images";
 import { Photo } from "./kit";
+import IconRail from "./iconRail";
+
+const CASE_ICONS = { "fqhc-data-hub": "hub", "hcp-360": "network", "patient-journey": "timeline", "ai-survey": "scan", "legacy-migration": "lock" };
 
 // One picture per case, taken from the site's own graded photo set
 const PHOTO = { "fqhc-data-hub": "pharmacy", "hcp-360": "lab-automation", "patient-journey": "team-review", "ai-survey": "clinician-tablet", "legacy-migration": "data-centre" };
@@ -38,7 +41,7 @@ export default function CaseReel() {
             <p className="hc-intro">{OUTCOMES.intro}</p>
           </header>
           <div className="hc-reel-ctl" role="group" aria-label="Case navigation">
-            <span className="hc-reel-count" aria-live="polite"><b>{pad(on + 1)}</b> / {pad(total)}</span>
+            <IconRail small label="Choose a case" active={on} onSelect={go} items={cases.map((k) => ({ label: `Show case: ${k.title}`, icon: CASE_ICONS[k.id] }))} />
             <button type="button" className="hc-reel-btn" onClick={() => go(on - 1)} aria-label="Previous case"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
             <button type="button" className="hc-reel-btn" onClick={() => go(on + 1)} aria-label="Next case"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
           </div>

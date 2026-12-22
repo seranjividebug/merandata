@@ -44,6 +44,7 @@ export const PROBLEM = {
   title: "Why healthcare reporting stalls",
   support: "Four gaps that keep leaders from one trusted view.",
   handoff: "There's a better way to see it all.",
+  shorts: ["Separate systems", "Manual reporting", "Inconsistent locations", "Slow regulatory reports"],
   statements: [
     "Data sits in separate EHR, pharmacy and finance systems.",
     "Reporting depends on manual effort and a few experts.",
