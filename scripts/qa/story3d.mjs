@@ -9,7 +9,7 @@ const out = "docs/screenshots/healthcare/story3d"; mkdirSync(out, { recursive: t
 const args = process.env.SOFTGL ? ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] : ["--ignore-gpu-blocklist", "--enable-webgl"];
 const b = await chromium.launch({ channel: "chrome", args });
 const mobile = mode === "mobile";
-const vp = mobile ? { width: 390, height: 844 } : { width: 1600, height: 900 };
+const vp = mobile ? { width: 390, height: 844 } : (process.env.VP ? (([w, h]) => ({ width: w, height: h }))(process.env.VP.split("x").map(Number)) : { width: 1600, height: 900 });
 const ctx = await b.newContext({ viewport: vp, hasTouch: mobile, isMobile: mobile, ...(mode === "video" ? { recordVideo: { dir: out, size: { width: 1280, height: 720 } } } : {}) });
 const p = await ctx.newPage(); const errs = [];
 p.on("pageerror", (e) => errs.push(e.message)); p.on("console", (m) => m.type() === "error" && errs.push(m.text()));
@@ -27,7 +27,7 @@ if (mode === "shots" || mode === "posters" || mobile) {
     await go(f); await sleep(4500);
     if (mode === "posters") { await p.addStyleTag({ content: ".hc3d-wrap,.hc3d-shade,.hc3d-posters{display:none!important}" }); await p.evaluate(() => document.querySelectorAll("body *").forEach((e) => { if (getComputedStyle(e).position === "fixed" && !e.closest(".hc3d")) e.style.display = "none"; })); await sleep(600); }
     const r = await p.evaluate(() => { const b = document.querySelector(".hc3d-pin").getBoundingClientRect(); return { x: 0, y: Math.max(0, b.top), width: innerWidth, height: Math.min(b.height, innerHeight - Math.max(0, b.top)) }; });
-    await p.screenshot({ clip: r, path: `${out}/${mobile ? "390" : mode === "posters" ? "poster" : "1440"}-${n}.jpg`, type: "jpeg", quality: 88 });
+    await p.screenshot({ clip: r, path: `${out}/${mobile ? "390" : mode === "posters" ? "poster" : (process.env.VP || "1440")}-${n}.jpg`, type: "jpeg", quality: 88 });
     console.log("shot", n);
   }
   // frame rate while scrolling steadily through the pin

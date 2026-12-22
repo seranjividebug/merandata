@@ -17,9 +17,9 @@ const ICONS = {
 export function drawTileArt(canvas, kind, label, tk) {
   const c = canvas.getContext("2d"); const W = canvas.width, H = canvas.height;
   c.clearRect(0, 0, W, H);
-  c.save(); c.translate(W / 2, H * 0.4); c.strokeStyle = tk.onDark; c.lineWidth = W * 0.026; c.lineCap = "round"; c.lineJoin = "round";
-  ICONS[kind](c, W * 0.13); c.restore();
-  c.fillStyle = tk.onDark; c.globalAlpha = 0.85; c.font = `600 ${Math.round(H * 0.12)}px ${tk.font}`; c.textAlign = "center"; c.textBaseline = "middle";
+  c.save(); c.translate(W / 2, H * 0.4); c.strokeStyle = tk.onDark; c.lineWidth = W * 0.03; c.lineCap = "round"; c.lineJoin = "round";
+  ICONS[kind](c, W * 0.16); c.restore();
+  c.fillStyle = "#fff"; c.globalAlpha = 0.95; c.font = `700 ${Math.round(H * 0.15)}px ${tk.font}`; c.textAlign = "center"; c.textBaseline = "middle";
   c.fillText(label, W / 2, H * 0.82); c.globalAlpha = 1;
 }
 
