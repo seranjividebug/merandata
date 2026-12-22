@@ -346,8 +346,12 @@
 .viz text.on-dark{fill:#fff}
 .f-hc{fill:var(--hc)}.f-hc-soft{fill:var(--hc);fill-opacity:.18}.f-plum{fill:var(--plum-2)}.f-sky{fill:var(--orchid)}.f-line{fill:var(--line)}
 .f-card{fill:#fff;stroke:var(--line)}.f-panel{fill:var(--mist);stroke:var(--line)}.f-panel-dark{fill:var(--navy-2);stroke:var(--navy-line)}
+.hc-glass-p{fill:url(#hcf-p);stroke:url(#hcg-p);stroke-width:1.2}
+.hc-glass-t{fill:url(#hcf-t);stroke:url(#hcg-t);stroke-width:1.2}
+.hc-grid{stroke:var(--navy-line);stroke-width:1;fill:none}
+.f-hcg{fill:url(#hcb)}
 .f-card-dark{fill:color-mix(in srgb,#fff 7%,transparent);stroke:var(--navy-line)}.f-core{fill:var(--plum)}.f-line-d{fill:color-mix(in srgb,#fff 22%,transparent)}
-.s-hc{stroke:var(--hc)}.s-sky{stroke:var(--orchid)}.s-line{stroke:var(--line)}.s-plum{stroke:var(--plum-2)}.s-plum-l{stroke:var(--on-dark)}.s-line-d{stroke:color-mix(in srgb,#fff 30%,transparent)}
+.s-hc{stroke:var(--hc)}.s-sky{stroke:var(--orchid)}.s-rose{stroke:var(--rose)}.s-line{stroke:var(--line)}.s-plum{stroke:var(--plum-2)}.s-plum-l{stroke:var(--on-dark)}.s-line-d{stroke:color-mix(in srgb,#fff 30%,transparent)}
 .shield,.tick{stroke-dasharray:1;stroke-dashoffset:0}
 /* animation states: only transform and opacity, and only when the motion script has started */
 .viz .bar{transform-box:fill-box;transform-origin:50% 100%;transition:transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*60ms)}

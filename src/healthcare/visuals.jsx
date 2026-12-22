@@ -79,20 +79,38 @@ export function Dashboard({ kind = "revenue" }) {
 
 /* ---------- hero floating card ---------- */
 export function HeroCard() {
+  const bars = [40, 58, 50, 72, 64, 84, 78, 96];
+  const bx = 34, bw = 13, gap = 8.4, by = 130, bh = 84;
+  const tops = bars.map((v, i) => [bx + i * (bw + gap) + bw / 2, by + bh - (v / 96) * bh]);
+  const trend = [30, 44, 38, 52, 47, 62, 58, 74].map((v, i) => [bx + i * (bw + gap) + bw / 2, by + bh - (v / 96) * bh]);
+  const d = trend.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
+  const spark = ["M0 12 C6 14 8 6 14 8 S22 12 28 4 S36 6 40 0", "M0 10 C6 12 8 4 14 8 S22 10 28 2 S36 8 40 3", "M0 12 C6 6 10 10 16 6 S24 8 28 8 S36 2 40 0"];
+  const sparkCls = ["s-hc", "s-sky", "s-rose"];
   return (
     <Svg vb="0 0 360 250" className="viz-hero">
-      <rect className="f-panel-dark" x="0.5" y="0.5" width="359" height="249" rx="18" />
+      <defs>
+        <linearGradient id="hcg-p" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style={{ stopColor: "var(--orchid)" }} /><stop offset="1" style={{ stopColor: "var(--navy-line)" }} /></linearGradient>
+        <linearGradient id="hcf-p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style={{ stopColor: "var(--navy-2)" }} /><stop offset="1" style={{ stopColor: "var(--navy)" }} /></linearGradient>
+        <linearGradient id="hcf-t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style={{ stopColor: "var(--plum-2)", stopOpacity: 0.4 }} /><stop offset="1" style={{ stopColor: "var(--indigo)", stopOpacity: 0.28 }} /></linearGradient>
+        <linearGradient id="hcg-t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style={{ stopColor: "var(--orchid)" }} /><stop offset="1" style={{ stopColor: "var(--on-dark)", stopOpacity: 0.6 }} /></linearGradient>
+        <linearGradient id="hcb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style={{ stopColor: "var(--on-dark)" }} /><stop offset="1" style={{ stopColor: "var(--orchid)", stopOpacity: 0.65 }} /></linearGradient>
+      </defs>
+      <rect className="hc-glass-p" x="0.5" y="0.5" width="359" height="249" rx="18" />
       <T x="22" y="34" className="t-s on-dark">Executive view · sample data</T>
       {[["Patients", "24.6K"], ["Margin", "7.4%"], ["Denials", "9.1%"]].map(([l, v], i) => (
         <g key={l}>
-          <rect className="f-card-dark" x={20 + i * 112} y="48" width="104" height="56" rx="10" />
+          <rect className="hc-glass-t" x={20 + i * 112} y="48" width="104" height="56" rx="12" />
           <T x={30 + i * 112} y="68" className="t-xs on-dark">{l}</T>
           <T x={30 + i * 112} y="92" className="t-b on-dark">{v}</T>
+          <path className={sparkCls[i] + " line"} d={spark[i]} fill="none" strokeWidth="1.8" strokeLinecap="round" transform={`translate(${78 + i * 112} 58)`} pathLength="1" />
         </g>
       ))}
-      <rect className="f-card-dark" x="20" y="116" width="200" height="112" rx="10" />
-      <Bars data={[40, 58, 50, 72, 64, 84, 78, 96]} x={34} y={130} w={172} h={84} cls="f-hc" gap={7} />
-      <rect className="f-card-dark" x="232" y="116" width="108" height="112" rx="10" />
+      <rect className="hc-glass-t" x="20" y="116" width="200" height="112" rx="12" />
+      {[142, 162, 182, 202].map((y) => <path key={y} className="hc-grid" d={`M30 ${y} H210`} />)}
+      <Bars data={bars} x={bx} y={by} w={8 * bw + 7 * gap} h={bh} cls="f-hcg" gap={gap} />
+      <path className="s-hc line" d={d} fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" pathLength="1" />
+      {trend.filter((_, i) => i % 2 === 1).map(([x, y], i) => <circle key={i} className="f-hc node" cx={x} cy={y} r="2.6" style={{ "--i": i }} />)}
+      <rect className="hc-glass-t" x="232" y="116" width="108" height="112" rx="12" />
       <Donut cx={286} cy={172} r={30} parts={[[48, "s-hc"], [30, "s-plum-l"], [22, "s-line-d"]]} />
     </Svg>
   );
