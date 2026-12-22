@@ -95,36 +95,36 @@
 .pv{display:block;width:100%;height:100%;overflow:visible}
 .pv .a{fill:var(--hc)}
 .pv .am{fill:color-mix(in srgb,var(--hc) 38%,transparent)}
-.pv .as{stroke:var(--hc);fill:none;stroke-width:2.4;stroke-linecap:round}
+.pv .as{stroke:var(--hc);fill:none;stroke-width:3.4;stroke-linecap:round}
 .pv .b{fill:color-mix(in srgb,#fff 7%,transparent);stroke:var(--navy-line)}
 .pv .b2{fill:none;stroke:var(--hc);stroke-width:2.4}
 .pv .b3{fill:color-mix(in srgb,#fff 11%,transparent);stroke:var(--navy-line)}
 .pv .hole{fill:var(--navy-2)}
 .pv-systems .blk{transform:translate(var(--dx),var(--dy));transition:transform 1.6s cubic-bezier(.3,.7,.2,1) .15s}
-.pv-systems .dash{stroke:var(--hc);stroke-width:2;stroke-dasharray:5 7;fill:none;opacity:.6;transition:opacity .8s ease 1s}
-.pv-systems .cut{stroke:var(--rose);stroke-width:2.4;stroke-linecap:round;fill:none;transition:opacity .6s ease 1.5s}
+.pv-systems .dash{stroke:var(--hc);stroke-width:3.4;stroke-dasharray:9 10;fill:none;opacity:.6;transition:opacity .8s ease 1s}
+.pv-systems .cut{stroke:var(--rose);stroke-width:3.8;stroke-linecap:round;fill:none;transition:opacity .6s ease 1.5s}
 .pv-systems .tile{fill:url(#pvf-sys);stroke:url(#pvg-sys);stroke-width:1.6}
 .pv-systems .ol{stroke:var(--on-dark);stroke-width:1.2}
 .pv-systems .hl{stroke:#fff;stroke-opacity:.7;stroke-width:1.6;fill:none;stroke-linecap:round}
-.pv-systems .lbl{font-size:11px;font-weight:500;fill:var(--on-night-mut);text-anchor:middle;transition:opacity .6s ease 1.4s}
+.pv-systems .lbl{font-size:15px;font-weight:600;fill:var(--on-night-mut);text-anchor:middle;transition:opacity .6s ease 1.4s}
 .pv-systems .coin{font-size:10px;font-weight:800;fill:#fff;text-anchor:middle}
 .is-motion .hc-pcard:not(.is-play) .pv-systems .lbl{opacity:0}
 .pv-manual .tile{fill:url(#pvf-man);stroke:url(#pvg-man);stroke-width:1.6}
 .pv-manual .cell{fill:none;stroke:var(--navy-line)}
 .pv-manual .cell.on{fill:url(#pvc-man);stroke:none;opacity:.85;transition:opacity .5s ease calc(var(--i) * .28s + .3s)}
 .pv-manual .ptr-f{fill:var(--on-dark);stroke:var(--navy);stroke-width:1.2}
-.pv-manual .ptr{transform:translate(175px,106px)}
-.pv-manual .lbl{font-size:11px;font-weight:500;fill:var(--on-night-mut);text-anchor:middle;transition:opacity .6s ease 1.4s}
-.pv-manual .fl{stroke:url(#pvl-man);stroke-width:2;fill:none;opacity:.75}
-.pv-manual .fl2{stroke:url(#pvl-man);stroke-width:5;stroke-linecap:round;fill:none}
+.pv-manual .ptr{transform:translate(194px,155px)}
+.pv-manual .lbl{font-size:15px;font-weight:600;fill:var(--on-night-mut);text-anchor:middle;transition:opacity .6s ease 1.4s}
+.pv-manual .fl{stroke:url(#pvl-man);stroke-width:3;fill:none;opacity:.75}
+.pv-manual .fl2{stroke:url(#pvl-man);stroke-width:7;stroke-linecap:round;fill:none}
 .pv-manual .fh{fill:url(#pvl-man)}
 .pv-manual .flow{transition:opacity .7s ease 3s,transform .7s ease 3s}
 .pv-manual .person{transition:opacity .7s ease 3.4s}
 .pv-manual .clk{fill:var(--navy-2);stroke:url(#pvg-man);stroke-width:2}
 .pv-manual .hand{transform:rotate(120deg)}
-@keyframes pv-ptr{0%{transform:translate(50px,37px)}35%{transform:translate(100px,60px)}65%{transform:translate(150px,83px)}100%{transform:translate(175px,106px)}}
+@keyframes pv-ptr{0%{transform:translate(54px,47px)}35%{transform:translate(110px,74px)}65%{transform:translate(166px,101px)}100%{transform:translate(194px,155px)}}
 .is-motion .hc-pcard:not(.is-play) .pv-manual .cell.on{opacity:0}
-.is-motion .hc-pcard:not(.is-play) .pv-manual .ptr{opacity:0;transform:translate(50px,37px)}
+.is-motion .hc-pcard:not(.is-play) .pv-manual .ptr{opacity:0;transform:translate(54px,47px)}
 .is-motion .hc-pcard.is-play .pv-manual .ptr{animation:pv-ptr 5.5s ease-in-out 1 both}
 .is-motion .hc-pcard:not(.is-play) .pv-manual .lbl,.is-motion .hc-pcard:not(.is-play) .pv-manual .person{opacity:0}
 .is-motion .hc-pcard:not(.is-play) .pv-manual .flow{opacity:0;transform:translateX(-14px)}
@@ -132,9 +132,9 @@
 .is-motion .hc-pcard.is-play .pv-manual .hand{animation:pv-tick 5.5s cubic-bezier(.4,0,.2,1) 1 both}
 .pv-loc .tile{fill:url(#pvf-loc);stroke:url(#pvg-loc);stroke-width:1.6}
 .pv-loc .ol{stroke:var(--on-dark);stroke-width:1.2}
-.pv-loc .dash{stroke:var(--hc);stroke-width:2;stroke-dasharray:5 7;fill:none;opacity:.6;transition:opacity .8s ease 1.6s}
-.pv-loc .cut{stroke:var(--rose);stroke-width:2.4;stroke-linecap:round;fill:none;transition:opacity .6s ease 2s}
-.pv-loc .lbl{font-size:11px;font-weight:500;fill:var(--on-night-mut);text-anchor:middle;transition:opacity .6s ease 1.2s}
+.pv-loc .dash{stroke:var(--hc);stroke-width:3.4;stroke-dasharray:9 10;fill:none;opacity:.6;transition:opacity .8s ease 1.6s}
+.pv-loc .cut{stroke:var(--rose);stroke-width:3.8;stroke-linecap:round;fill:none;transition:opacity .6s ease 2s}
+.pv-loc .lbl{font-size:15px;font-weight:600;fill:var(--on-night-mut);text-anchor:middle;transition:opacity .6s ease 1.2s}
 .is-motion .hc-pcard:not(.is-play) .pv-loc .dash,.is-motion .hc-pcard:not(.is-play) .pv-loc .cut,.is-motion .hc-pcard:not(.is-play) .pv-loc .lbl{opacity:0}
 .pv-loc .drop{transition:transform .8s cubic-bezier(.3,1.4,.5,1) calc(var(--i) * .25s),opacity .5s ease calc(var(--i) * .25s)}
 .pv-loc .chart{transition:opacity .6s ease calc(.5s + var(--i) * .25s)}
@@ -146,10 +146,10 @@
 .pv-dead .dc{fill:color-mix(in srgb,#fff 12%,transparent)}
 .pv-dead .dc.on{fill:url(#pvc-dead);transition:opacity .4s ease calc(var(--i) * .22s + .2s)}
 .pv-dead .dc.due{fill:var(--rose);transition:opacity .5s ease calc(var(--i) * .22s + .2s)}
-.pv-dead .conn{stroke:var(--orchid);stroke-width:2;transition:opacity .4s ease calc(var(--i) * .22s + .1s)}
-.pv-dead .flag{stroke:var(--on-dark);stroke-width:1.8;fill:var(--on-dark);stroke-linejoin:round;transition:opacity .5s ease calc(14 * .22s + .4s)}
-.pv-dead .lbl{font-size:11px;font-weight:500;fill:var(--on-night-mut);text-anchor:middle;transition:opacity .6s ease 1.2s}
-.pv-dead .ar{stroke:url(#pva-dead);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.pv-dead .conn{stroke:var(--orchid);stroke-width:3;transition:opacity .4s ease calc(var(--i) * .22s + .1s)}
+.pv-dead .flag{stroke:var(--on-dark);stroke-width:2.6;fill:var(--on-dark);stroke-linejoin:round;transition:opacity .5s ease calc(14 * .22s + .4s)}
+.pv-dead .lbl{font-size:15px;font-weight:600;fill:var(--on-night-mut);text-anchor:middle;transition:opacity .6s ease 1.2s}
+.pv-dead .ar{stroke:url(#pva-dead);stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round;fill:none}
 .pv-dead .arrow{transition:opacity .6s ease 3.4s}
 .pv-dead .sheet{transition:transform .6s ease calc(3.8s + var(--i) * .5s),opacity .5s ease calc(3.8s + var(--i) * .5s)}
 .pv-dead .top{fill:url(#pvf-dead);stroke:url(#pvg-dead);stroke-width:1.4;stroke-linejoin:round}
@@ -157,7 +157,7 @@
 .pv-dead .dl{stroke:color-mix(in srgb,#fff 28%,transparent);stroke-width:2.2;stroke-linecap:round}
 .pv-dead .sh{fill:var(--orchid);opacity:.9}
 .pv-dead .ck{stroke:#fff;stroke-width:1.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.pv-dead .dtag{font-size:9px;font-weight:700;fill:var(--on-dark);text-anchor:middle;letter-spacing:.04em}
+.pv-dead .dtag{font-size:13px;font-weight:700;fill:var(--on-dark);text-anchor:middle;letter-spacing:.04em}
 .is-motion .hc-pcard:not(.is-play) .pv-dead .dc.on,.is-motion .hc-pcard:not(.is-play) .pv-dead .dc.due,.is-motion .hc-pcard:not(.is-play) .pv-dead .conn,.is-motion .hc-pcard:not(.is-play) .pv-dead .flag,.is-motion .hc-pcard:not(.is-play) .pv-dead .lbl,.is-motion .hc-pcard:not(.is-play) .pv-dead .arrow{opacity:0}
 .is-motion .hc-pcard:not(.is-play) .pv-dead .sheet{transform:translateY(14px);opacity:0}
 .pv-hand .tile{fill:url(#pvf-hand);stroke:url(#pvg-hand);stroke-width:1.6}
@@ -808,3 +808,51 @@ span.hc-rail-btn{cursor:default}
 .hcv--hub .hcv-par-hub{left:50%;bottom:auto;top:50%;width:100%;margin:0;translate:-50% -50%}
 @media (min-width:1024px) and (min-height:480px){.hcv--hub{max-width:min(560px,calc((var(--fit) - 2 * var(--vpad) - var(--fab)) * 1.2))}}
 @media (max-width:640px){.hcv--hub{aspect-ratio:1.2}.hcv--hub .hcv-par-hub{width:100%;top:50%;bottom:auto}}
+
+/* ===== PROBLEM CARDS: a tone per card (existing tokens only), bigger visuals ===== */
+.hc{--hc-lilac:var(--on-dark)}
+.hc-pcard{--pc-ink:var(--ink);--pc-mut:var(--muted);--pc-n:var(--plum-2);--pc-hole:var(--pc-bg);--pc-cut:color-mix(in srgb,var(--rose) 70%,var(--plum));background:var(--pc-bg);border-color:var(--pc-edge)}
+/* 01 soft tint of the primary purple */
+.hc-pcard:nth-child(1){--pc-bg:color-mix(in srgb,var(--plum-2) 12%,var(--paper));--pc-edge:color-mix(in srgb,var(--plum-2) 22%,transparent);--hc:var(--plum-2);--pc-tile:color-mix(in srgb,#fff 62%,transparent);--pc-line:color-mix(in srgb,var(--plum-2) 34%,transparent)}
+/* 02 deeper purple, white text */
+.hc-pcard:nth-child(2){--pc-bg:var(--plum-2);--pc-edge:color-mix(in srgb,#fff 18%,transparent);--pc-ink:#fff;--pc-mut:var(--hc-lilac);--pc-n:var(--hc-lilac);--hc:var(--hc-lilac);--orchid:var(--hc-lilac);--on-dark:var(--hc-lilac);--pc-cut:var(--rose);--pc-tile:color-mix(in srgb,#fff 11%,transparent);--pc-line:color-mix(in srgb,#fff 30%,transparent)}
+/* 03 light tint of the accent (rose) */
+.hc-pcard:nth-child(3){--pc-bg:color-mix(in srgb,var(--rose) 14%,var(--paper));--pc-edge:color-mix(in srgb,var(--orchid) 26%,transparent);--pc-n:var(--plum-2);--hc:var(--orchid);--on-dark:var(--orchid);--pc-tile:color-mix(in srgb,#fff 66%,transparent);--pc-line:color-mix(in srgb,var(--orchid) 38%,transparent)}
+/* 04 the site's dark navy, white text */
+.hc-pcard:nth-child(4){--pc-bg:var(--navy);--pc-edge:var(--navy-line);--pc-ink:#fff;--pc-mut:var(--hc-lilac);--pc-n:var(--hc-lilac);--hc:var(--hc-lilac);--on-dark:var(--hc-lilac);--pc-cut:var(--rose);--pc-tile:color-mix(in srgb,#fff 8%,transparent);--pc-line:color-mix(in srgb,#fff 24%,transparent)}
+.hc-pcard-n{color:var(--pc-n)}
+.hc-pcard p{color:var(--pc-ink);max-width:28ch}
+.hc-pcard-dim{opacity:0!important}
+.hc-pcard .pv .tile,.hc-pcard .pv .top{fill:var(--pc-tile)}
+.hc-pcard .pv .hole{fill:var(--pc-hole)}
+.hc-pcard .pv .lbl{fill:var(--pc-mut)}
+.hc-pcard .pv .coin,.hc-pcard .pv .dtag{fill:var(--pc-ink)}
+.hc-pcard .pv .cut{stroke:var(--pc-cut)}
+.hc-pcard .pv .hl,.hc-pcard .pv .ptr-f,.hc-pcard .pv .clk{stroke:var(--pc-bg)}
+.hc-pcard .pv .ptr-f{fill:var(--hc)}
+.hc-pcard .pv .clk{fill:var(--pc-bg)}
+.hc-pcard .pv .cell,.hc-pcard .pv .hdr,.hc-pcard .pv .edge{stroke:var(--pc-line)}
+.hc-pcard .pv .cell.on{fill:var(--hc);opacity:.85}
+.hc-pcard .pv .dc{fill:color-mix(in srgb,var(--hc) 16%,transparent)}
+.hc-pcard .pv .dc.on{fill:var(--hc)}
+.hc-pcard .pv .dc.due{fill:var(--pc-cut)}
+.hc-pcard .pv .ring,.hc-pcard .pv .sh{fill:var(--hc);opacity:1}
+.hc-pcard .pv .edge{fill:color-mix(in srgb,var(--hc) 22%,transparent)}
+.hc-pcard .pv .dl{stroke:color-mix(in srgb,var(--hc) 45%,transparent)}
+.hc-pcard .pv .ck{stroke:var(--pc-bg)}
+.hc-pcard .pv .flag{stroke:var(--hc);fill:var(--hc)}
+/* sizes: the visual fills the lower part of the card */
+.hc-pcard-viz{height:auto;width:100%;aspect-ratio:2/1;margin-top:auto}
+.is-stack .hc-pcard-viz{aspect-ratio:auto;flex:1 1 0;min-height:0;margin-top:2px}
+.is-stack .hc-pcard{gap:clamp(4px,1vh,10px)}
+@media (min-width:1024px) and (min-height:480px){
+  .is-stack .hc-prob-right{height:clamp(320px,calc(var(--fit) * .82),500px)}
+  .is-stack .hc-prob-cards,.is-stack .hc-prob-end{height:clamp(270px,calc(var(--fit) * .64),440px)}
+  .hc-pcard p{font-size:clamp(18px,min(1.9vw,3.2vh),30px)}
+}
+@media (max-width:1023px){.hc-pcard{min-height:0}}
+@media (max-width:640px){
+  .hc-pcard{flex-basis:min(88%,400px);padding:20px 18px 16px}
+  .hc-pcard .pv .lbl{font-size:20px}
+  .hc-pcard .pv .dtag{font-size:16px}
+}
