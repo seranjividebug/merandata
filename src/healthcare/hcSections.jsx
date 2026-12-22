@@ -14,7 +14,7 @@ export function HcHero() {
   const link = useSectionLink();
   const im = IMAGES["data-centre"];
   return (
-    <section className="hc-hero hc-hero-hc" aria-labelledby="hci-h1">
+    <section className="hc-hero hc-hero-hc" data-hero aria-labelledby="hci-h1">
       <div className="hc-hero-bg" aria-hidden="true">
         <Photo name="data-centre" widths={im.widths} ratio={im.ratio} sizes="100vw" eager style={{ objectPosition: im.focal }} />
         <div className="hc-scrim hc-scrim-solid" />

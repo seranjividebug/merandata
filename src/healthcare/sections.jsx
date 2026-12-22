@@ -24,7 +24,7 @@ export function IndustryHero() {
   const link = useSectionLink();
   const im = IMAGES.hero;
   return (
-    <section className="hc-hero" aria-labelledby="hc-h1">
+    <section className="hc-hero" data-hero aria-labelledby="hc-h1">
       <div className="hc-hero-bg" aria-hidden="true">
         <div className="hc-zoom" data-zoom><Photo name="hero" widths={im.widths} ratio={im.ratio} sizes="100vw" alt="" eager style={{ objectPosition: im.focal }} /></div>
         <div className="hc-scrim" />
