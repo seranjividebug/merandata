@@ -3,20 +3,38 @@
 Pages: `/industries/healthcare/` and `/solutions/hc-insights/`. All copy lives in `src/data/healthcare.js`.
 Sources: **DOCX** = HC insights Meridanta Content 1.docx · **FQHC** = US Healthcare Digital Transformation Case Study.pdf · **DECK-A** = Sightspectrum Advanced Healthcare Analytics & AI 4.pdf · **DECK-B** = the second sales deck (reusable slides only: HC Insights platform, engagement models, case studies).
 
-## Needs confirming with Sai before launch
+## Final figures and open items
+
+Status flags in `src/data/healthcare.js`: `showProvenOutcomes = true` (live on both pages), `showAccelerators = false` (hidden).
+
+### Final (no longer open)
+
+| Item | Where it shows | Value | Source |
+|---|---|---|---|
+| Integrated source systems | Proven outcomes, case 1 | **3** | FQHC p2 |
+| Pharmacy locations consolidated | Proven outcomes, case 1 | **10** | FQHC p2 |
+| Data integrated | Proven outcomes, case 1 | **2 TB** | FQHC p2 |
+
+The FQHC case study is the source for these figures everywhere. Other figures in the decks (5 systems, 11 or 8 locations, 500 GB) are not used.
+
+### Live: Proven outcomes (5 anonymised cases)
+
+Shown on `/industries/healthcare/` and `/solutions/hc-insights/`. Clients are described as "a Federally Qualified Health Center in the US", "a US life-sciences company", "a US healthcare provider" and "a leading dental healthcare company". Content comes from the FQHC case study and the case-study slides in DECK-A/B. The anonymised descriptions for cases 2 to 5 are our wording. Technology chips for the dental migration case are Power BI and SQL Server (DECK-A/B; one case-study slide says My SQL). `npm run verify` checks that all five cases are in the built HTML of both pages.
+
+### Hidden
+
+| Item | Status |
+|---|---|
+| Accelerators section | Off (`showAccelerators = false`). Draft built from the dashboards and regulatory extracts in the decks. Final content pending |
+
+### Still to confirm
 
 | # | Item | Where it shows | What the sources say | Used |
 |---|---|---|---|---|
-| 1 | Integrated source systems | Case card figures (hidden, flag off) | FQHC p2: 3. DECK-A Patient 360: 5 | **3** |
-| 2 | Pharmacy locations consolidated | Case card figures (hidden) | FQHC p2: 10. DECK-A: 11. DECK-B / Patient 360 case study: 8 | **10** |
-| 3 | Data integrated | Case card figures (hidden) | FQHC p2: 2 TB. DECK-A: 500+ GB. DECK-B: 500 GB | **2 TB** |
-| 4 | Technology of the dental migration case | Case card chips (hidden) | DECK-A/B: Power BI + SQL Server. Case study slide: Power BI + My SQL | Power BI, SQL Server |
-| 5 | "Athena Health" in the HC Insights delivery stages | `/solutions/hc-insights/` (stages 1 and 2) | It is in the approved DOCX, word for word. It is a third-party product, not a prospect, but you may prefer "your EHR" | Kept as in DOCX |
-| 6 | Accelerators section | Off (`showAccelerators = false`) | Draft built from the dashboards and regulatory extracts in the decks. Final content pending | Hidden |
-| 7 | Proven outcomes section | Off (`showProvenOutcomes = false`) | Draft from FQHC and the case study slides. Final content pending. Anonymised client descriptions for cases 2 to 5 are my wording, please check them | Hidden |
-| 8 | Trust statements | Industry page, "Built for sensitive data" | Deck-A says "HIPAA Compliance & Data Security" and "role-based access". I wrote "HIPAA-aware delivery" (not "compliant"), because no certification is documented | Wording to approve |
-| 9 | Engagement timelines | Industry page | DECK-A/B "How we can work together": 6-8 weeks, 8-12 weeks, "as agreed (typically phased)". Fourth model has no timeline in the source ("Flexible" is my word) | Check |
-| 10 | Photo credits and alt text | `public/images/healthcare/` | Picked from Unsplash and Pexels; alt text written by us | Check |
+| 1 | "Athena Health" in the HC Insights delivery stages | `/solutions/hc-insights/` (stages 1 and 2) | It is in the approved DOCX, word for word. It is a third-party product, not a prospect, but you may prefer "your EHR" | Kept as in DOCX |
+| 2 | Trust statements | Industry page, "Built for sensitive data" | Deck-A says "HIPAA Compliance & Data Security" and "role-based access". We wrote "HIPAA-aware delivery" (not "compliant"), because no certification is documented | Wording to approve |
+| 3 | Engagement timelines | Industry page | DECK-A/B "How we can work together": 6-8 weeks, 8-12 weeks, "as agreed (typically phased)". Fourth model has no timeline in the source ("Flexible" is our word) | Check |
+| 4 | Photo credits and alt text | `public/images/healthcare/` | Picked from Unsplash and Pexels; alt text written by us | Check |
 
 ## Claims on `/industries/healthcare/` (visible)
 
@@ -29,7 +47,7 @@ Sources: **DOCX** = HC insights Meridanta Content 1.docx · **FQHC** = US Health
 | Dashboard mockups | Coded sample values, labelled "sample data" in the page. They are not client data and are not in the prerendered HTML |
 | HC Insights teaser: "brings clinical, pharmacy and financial data together into one platform", "works alongside your existing systems" | DOCX hero; DECK-A p6 ("without replacing your core systems") |
 | Engagement models and durations | DECK-A p8 / DECK-B p6 |
-| Trust statements | See item 8 above |
+| Trust statements | See "Still to confirm", item 2 |
 
 ## Claims on `/solutions/hc-insights/` (visible)
 

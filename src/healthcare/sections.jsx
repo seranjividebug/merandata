@@ -163,7 +163,7 @@ export function ProvenOutcomes() {
   return (
     <section className="hc-light hc-mist" aria-labelledby="hc-out-h">
       <div className="wrap"><Head2 id="hc-out-h" eyebrow="Case studies" title={OUTCOMES.title} intro={OUTCOMES.intro} /></div>
-      <ul className="hc-snap" aria-label="Case studies">
+      <ul className="hc-snap" aria-label="Case studies, scroll sideways" tabIndex={0}>
         {OUTCOMES.cases.map((k, i) => (
           <li key={k.id}>
             <article className="hc-case">

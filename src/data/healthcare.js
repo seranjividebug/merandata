@@ -8,21 +8,21 @@
 //   DECK  = the two sales decks (only their reusable healthcare content; no prospect names)
 // Never add prospect names, client names or SightSpectrum company statistics here.
 
-/** Switches. Sai has not sent the final content for these two sections, so they stay off on the live site. */
+/** Switches for two optional sections. Accelerators is still off: its final content has not arrived. */
 export const showAccelerators = false;
-export const showProvenOutcomes = false;
+export const showProvenOutcomes = true;
 
 export const HC_PATH = "/industries/healthcare/";
 export const HC_INSIGHTS_PATH = "/solutions/hc-insights/";
 
 // ---------------------------------------------------------------------------------------------------------
 // Figures. Every number the pages show is listed here, so it can be checked before launch.
-// The three sources disagree (8, 10 or 11 pharmacies; 500 GB, 500+ GB or 2 TB); the FQHC case study is used.
+// Figures are those of the FQHC case study.
 // ---------------------------------------------------------------------------------------------------------
 export const METRICS = {
-  sourceSystems: { value: "3", label: "integrated source systems" }, // CONFIRM with Sai (FQHC p2; the Patient 360 slide says 5)
-  pharmacyLocations: { value: "10", label: "pharmacy locations consolidated" }, // CONFIRM with Sai (FQHC p2; other decks say 8 or 11)
-  dataVolume: { value: "2 TB", label: "enterprise data integrated" }, // CONFIRM with Sai (FQHC p2; other decks say 500 GB / 500+ GB)
+  sourceSystems: { value: "3", label: "integrated source systems" },
+  pharmacyLocations: { value: "10", label: "pharmacy locations consolidated" },
+  dataVolume: { value: "2 TB", label: "enterprise data integrated" },
 };
 
 // ---------------------------------------------------------------------------------------------------------
@@ -85,7 +85,6 @@ export const TEASER = {
 
 /**
  * Anonymised case cards. Client names are never shown. Behind `showProvenOutcomes`.
- * DRAFT: Sai has not supplied the final text; this is taken from the decks.
  */
 export const OUTCOMES = {
   title: "Proven outcomes",
@@ -107,7 +106,7 @@ export const OUTCOMES = {
       built: "Incremental ingestion into SQL Server, a dimensional warehouse and a governed Power BI semantic model with standard measures, filters and drill-downs.",
       result: "One governed source for reporting, repeatable cohort analysis including 30, 60 and 90-day tracking, and self-service dashboards with controlled metrics.",
       tech: ["Salesforce", "SQL Server", "Power BI"] },
-    { id: "ai-survey", client: "A US healthcare organisation", title: "AI patient survey and pathology platform",
+    { id: "ai-survey", client: "A US healthcare organisation", title: "AI-powered patient survey and pathology platform",
       challenge: "Legacy questionnaires needed a modern web stack, and manual entry of complex pathology reports slowed everything down.",
       built: "A metadata-driven survey engine with save-and-resume links, and serverless Google Cloud services that use OCR and Gemini to pre-fill questionnaires from uploaded pathology reports.",
       result: "Less data entry for patients, a faster turnaround, a 10-year follow-up pipeline and research-ready data for longitudinal analysis.",
@@ -116,7 +115,7 @@ export const OUTCOMES = {
       challenge: "A legacy system was costly to maintain and a risk for sensitive patient and supply-chain data.",
       built: "A secure migration to an in-house platform with a new healthcare data model and Power BI reporting for leadership.",
       result: "Lower maintenance cost, better data security and faster, data-driven decisions.",
-      tech: ["Power BI", "SQL Server"] }, // CONFIRM with Sai: one deck lists MySQL, the other SQL Server
+      tech: ["Power BI", "SQL Server"] },
   ],
 };
 

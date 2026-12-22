@@ -290,7 +290,9 @@ console.log("CLAIM H: healthcare pages (industry + HC Insights) copy is in the b
   const caps = hc.CAPABILITIES.groups.flatMap((g) => g.items);
   ok(caps.length === 6 && caps.every((c) => hci.includes(c.title) && hci.includes(c.headline) && c.bullets.every((b) => hci.includes(b))), "HC Insights: 6 capabilities, headline and 3 bullets each");
   ok(hc.OFFERINGS.stages.every((x) => hci.includes(x.description) && hci.includes(x.outcome) && x.activities.every((a) => hci.includes(a))), "HC Insights: 4 delivery stages (description, 5 activities, outcome)");
-  ok(hc.showAccelerators === false && !hci.includes(hc.ACCELERATORS.title) && hc.showProvenOutcomes === false && !ind.includes(hc.OUTCOMES.title) && !hci.includes(hc.OUTCOMES.title), "Accelerators and Proven outcomes are switched off (flags false) and not in the built pages");
+  ok(hc.showAccelerators === false && !hci.includes(hc.ACCELERATORS.title), "Accelerators is switched off (flag false) and not in the built pages");
+  ok(hc.showProvenOutcomes === true && [ind, hci].every((t) => t.includes(hc.OUTCOMES.title) && hc.OUTCOMES.cases.length === 5 && hc.OUTCOMES.cases.every((c) => t.includes(c.client) && t.includes(c.title) && t.includes(c.challenge) && t.includes(c.built) && t.includes(c.result) && c.tech.every((x) => t.includes(x)))), "Proven outcomes: 5 anonymised cases (client, challenge, build, result, tech) are in both built pages");
+  ok(hc.METRICS.pharmacyLocations.value === "10" && hc.METRICS.dataVolume.value === "2 TB" && hc.METRICS.sourceSystems.value === "3", "figures are the FQHC case study's: 10 pharmacy locations, 2 TB, 3 source systems");
   // Prospect and client names are kept out of the repository: put one per line in scripts/.banned-names.local (git-ignored).
   const local = existsSync("scripts/.banned-names.local") ? readFileSync("scripts/.banned-names.local", "utf8").split(/\r?\n/).map((x) => x.trim()).filter(Boolean) : [];
   if (!local.length) console.log("  NOTE scripts/.banned-names.local not found: only the generic name check ran");
