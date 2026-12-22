@@ -1,3 +1,5 @@
+import { story3d } from "./story3d/state";
+
 // Scroll-driven parts: the pinned five-stage story (page 1) and the active stage of the delivery stepper (page 2).
 // Everything is plain content in the HTML; these only add classes and animate transform/opacity through CSS.
 
@@ -79,28 +81,38 @@ export function problemMotion(gsap, ScrollTrigger, mm, root) {
   });
 }
 
-/** Pinned story: the section is held for ~4 screens while the stages light up one by one. Desktop with a mouse only. */
-export function storyMotion(gsap, ScrollTrigger, mm, root) {
-  const sec = root.querySelector("[data-story]");
+/**
+ * "How it works": the section is pinned (about 5 screens on desktop, 3 on phones) and the scroll position drives the 3D scene
+ * (via the shared story3d state) and the stage text. The scene itself only reads the numbers; nothing here touches WebGL.
+ */
+export function story3dMotion(gsap, ScrollTrigger, mm, root) {
+  const sec = root.querySelector("[data-story3d]");
   if (!sec) return;
-  mm.add("(min-width: 900px) and (hover: hover)", () => {
-    const steps = gsap.utils.toArray("[data-step]", sec);
-    const stages = gsap.utils.toArray(".stage", sec);
-    const conns = gsap.utils.toArray(".conn", sec);
-    const rail = sec.querySelector("[data-rail]");
-    const n = steps.length;
-    sec.classList.add("is-pinned");
-    const paint = (p) => {
-      const idx = Math.min(n - 1, Math.floor(p * n));
-      steps.forEach((s, i) => { s.classList.toggle("is-active", i === idx); s.classList.toggle("is-on", i <= idx); });
-      stages.forEach((s, i) => { s.classList.toggle("is-active", i === idx); s.classList.toggle("is-on", i <= idx); });
-      conns.forEach((c, i) => c.classList.toggle("is-on", i < idx));
-      if (rail) gsap.set(rail, { scaleX: Math.max(0.02, p) });
+  const steps = gsap.utils.toArray("[data-step]", sec), rail = gsap.utils.toArray("[data-rail-step]", sec), posters = gsap.utils.toArray(".hc3d-posters [data-poster]", sec);
+  const setStage = (i) => {
+    sec.dataset.stage = i; story3d.stage = i;
+    steps.forEach((s, k) => s.classList.toggle("is-active", k === i));
+    rail.forEach((s, k) => { s.classList.toggle("is-active", k === i); s.classList.toggle("is-done", k < i); });
+    posters.forEach((s, k) => s.classList.toggle("is-on", k === i));
+  };
+  const pin = (screens) => {
+    let cur = -1;
+    sec.classList.add("is-pinned3d"); setStage(0); story3d.p = 0; story3d.sp = 0; cur = 0;
+    const st = ScrollTrigger.create({
+      trigger: sec, start: "top top+=80", end: () => "+=" + Math.round(window.innerHeight * screens), pin: sec.querySelector(".hc3d-pin"), anticipatePin: 1, scrub: true, invalidateOnRefresh: true,
+      onUpdate: (s) => {
+        story3d.p = s.progress; sec.style.setProperty("--p", s.progress.toFixed(4));
+        const i = Math.min(steps.length - 1, Math.floor(s.progress * steps.length));
+        if (i !== cur) { cur = i; setStage(i); }
+      },
+    });
+    return () => {
+      st.kill(); sec.classList.remove("is-pinned3d"); sec.style.removeProperty("--p"); story3d.p = 0; story3d.sp = 0;
+      steps.forEach((s, k) => s.classList.toggle("is-active", k === 0)); rail.forEach((s) => s.classList.remove("is-active", "is-done")); posters.forEach((s) => s.classList.remove("is-on"));
     };
-    paint(0);
-    const st = ScrollTrigger.create({ trigger: sec, start: "top top+=80", end: "+=" + n * 70 + "%", pin: sec.querySelector(".hc-story-pin"), anticipatePin: 1, scrub: true, onUpdate: (s) => paint(s.progress) });
-    return () => { st.kill(); sec.classList.remove("is-pinned"); [...steps, ...stages, ...conns].forEach((e) => e.classList.remove("is-active", "is-on")); };
-  });
+  };
+  mm.add("(min-width: 1024px)", () => pin(5));
+  mm.add("(max-width: 1023px)", () => pin(3));
 }
 
 /** Delivery stepper: the rail is CSS-sticky; this marks the stage that is crossing the middle of the screen. */

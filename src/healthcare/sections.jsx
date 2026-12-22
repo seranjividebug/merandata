@@ -7,7 +7,7 @@ import { CTA, ENGAGEMENT, HERO, HC_INSIGHTS_PATH, LEADERS, OUTCOMES, PROBLEM, ST
 import { CARD_VISUALS, HandoffNode } from "./problemVisuals";
 import { Photo } from "./kit";
 import { IMAGES } from "./images";
-import { Dashboard, FlowDiagram, HeroCard, PlatformPanel } from "./visuals";
+import { Dashboard, HeroCard, PlatformPanel } from "./visuals";
 import { HC } from "../data/healthcare";
 
 const Head2 = ({ id, eyebrow, title, intro, light }) => (
@@ -84,36 +84,6 @@ export function ProblemBand() {
               <p>{PROBLEM.handoff}</p>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* 3 PINNED STORY */
-export function DataStory() {
-  const labels = STORY.stages.map((s) => s.title.split(" & ")[0]);
-  return (
-    <section className="hc-story" aria-labelledby="hc-story-h" data-story>
-      <div className="hc-story-pin">
-        <div className="wrap">
-          <Head2 id="hc-story-h" eyebrow="How it works" title={STORY.title} intro={STORY.intro} light />
-          <div className="hc-story-grid">
-            <ol className="hc-story-list">
-              {STORY.stages.map((s) => (
-                <li key={s.id} data-step>
-                  <span className="hc-step-n">{s.n}</span>
-                  <div>
-                    <h3>{s.title}</h3>
-                    <p>{s.text}</p>
-                    <ul className="hc-chips" aria-label={s.title + " details"}>{s.chips.map((c) => <li key={c}>{c}</li>)}</ul>
-                  </div>
-                </li>
-              ))}
-            </ol>
-            <div className="hc-story-viz" aria-hidden="true"><FlowDiagram labels={labels} /></div>
-          </div>
-          <div className="hc-rail" aria-hidden="true"><i data-rail /></div>
         </div>
       </div>
     </section>
