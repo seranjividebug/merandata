@@ -4,7 +4,7 @@ All photos are free-licence stock (Unsplash License / Pexels License). Attributi
 
 | Name | Photo title / description | Photographer | Source page | Licence | Note |
 |---|---|---|---|---|---|
-| hero | "A long hallway with a row of chairs next to a wall" (curved glass corridor, cropped 16:9) | Arturo Esparza | https://unsplash.com/photos/a-long-hallway-with-a-row-of-chairs-next-to-a-wall-ruHzyEwwZgo | Unsplash License | graded and resized by Meridanta |
+| hero | Supplied illustration: isometric data platform with healthcare icons (provided by the team; generator mark cropped out) | Supplied by Meridanta | n/a | Supplied | resized by Meridanta |
 | clinician-tablet | "Two doctors looking at a tablet together" | Vitaly Gariev | https://unsplash.com/photos/two-doctors-looking-at-a-tablet-together-2kopEHjST-g | Unsplash License | graded and resized by Meridanta |
 | pharmacy | "A pharmacist in a white coat reaching for a medication box on a shelf" | National Cancer Institute | https://unsplash.com/photos/pharmacist-reaching-for-medication-on-shelf-byGTytEGjBo | Unsplash License | graded and resized by Meridanta |
 | lab-automation | "White robotic arm in display showroom" (robot arm in automated storage room, cropped 3:2) | ZHENYU LUO | https://unsplash.com/photos/white-robotic-arm-in-display-showroom-kE0JmtbvXxM | Unsplash License | graded and resized by Meridanta |

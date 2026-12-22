@@ -27,8 +27,8 @@ export function IndustryHero() {
   return (
     <section className="hc-hero" data-hero aria-labelledby="hc-h1">
       <div className="hc-hero-bg" aria-hidden="true">
-        <div className="hc-zoom" data-zoom><Photo name="hero" widths={im.widths} ratio={im.ratio} sizes="100vw" alt="" eager style={{ objectPosition: im.focal }} /></div>
-        <div className="hc-scrim" />
+        <div className="hc-zoom" data-zoom><Photo name="hero" widths={im.widths} ratio={im.ratio} sizes="(max-width:700px) 450vw, 100vw" alt="" eager style={{ objectPosition: im.focal }} /></div>
+        <div className="hc-scrim hc-scrim-art" />
       </div>
       <div className="wrap hc-hero-in">
         <div className="hc-hero-copy">

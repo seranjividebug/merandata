@@ -18,7 +18,7 @@ export default function HealthcareIndustryPage() {
   return (
     <div className="hc" ref={root}>
       <PageMeta path={HC_PATH} />
-      <Head><link rel="preload" as="image" type="image/avif" imageSrcSet={set("avif")} imageSizes="100vw" fetchpriority="high" /></Head>
+      <Head><link rel="preload" as="image" type="image/avif" imageSrcSet={set("avif")} imageSizes="(max-width:700px) 450vw, 100vw" fetchpriority="high" /></Head>
       <IndustryHero />
       <ProblemBand />
       <DataStory />
