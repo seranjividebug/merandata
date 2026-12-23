@@ -1,5 +1,5 @@
 // "Proven outcomes" as a case reel: one case at a time on a large stage, a filmstrip underneath to switch.
-// The static markup holds all five cases in full (crawlers and no-JS see them stacked). After hydration the reel takes over.
+// The static markup holds all four cases in full (crawlers and no-JS see them stacked). After hydration the reel takes over.
 import { useCallback, useEffect, useRef, useState } from "react";
 import { OUTCOMES } from "../data/healthcare";
 import { CaseOverlay } from "./caseVisuals";
@@ -7,10 +7,10 @@ import { IMAGES } from "./images";
 import { Photo } from "./kit";
 import IconRail from "./iconRail";
 
-const CASE_ICONS = { "fqhc-data-hub": "hub", "hcp-360": "network", "patient-journey": "timeline", "ai-survey": "scan", "legacy-migration": "lock" };
+const CASE_ICONS = { "pharmacy-consolidation": "hub", "healthcare-pharmacy-integration": "network", "340b-compliance": "scan", "financial-reporting": "timeline" };
 
 // One picture per case, taken from the site's own graded photo set
-const PHOTO = { "fqhc-data-hub": "pharmacy", "hcp-360": "lab-automation", "patient-journey": "team-review", "ai-survey": "clinician-tablet", "legacy-migration": "data-centre" };
+const PHOTO = { "pharmacy-consolidation": "pharmacy", "healthcare-pharmacy-integration": "data-centre", "340b-compliance": "team-review", "financial-reporting": "clinician-tablet" };
 const pad = (n) => String(n).padStart(2, "0");
 
 export default function CaseReel() {
@@ -64,10 +64,12 @@ export default function CaseReel() {
                 <div className="hc-slide-body">
                   <p className="hc-case-client">{k.client}</p>
                   <h3>{k.title}</h3>
+                  <p className="hc-case-desc">{k.description}</p>
                   {k.figures && <ul className="hc-figs">{k.figures.map((f) => <li key={f.label}><strong>{f.value}</strong><span>{f.label}</span></li>)}</ul>}
                   <dl>
                     <dt>Challenge</dt><dd>{k.challenge}</dd>
-                    <dt>What we built</dt><dd>{k.built}</dd>
+                    <dt>Solution</dt><dd>{k.solution}</dd>
+                    <dt>Outcome</dt><dd>{k.outcome}</dd>
                     <dt>Result</dt><dd>{k.result}</dd>
                   </dl>
                   <ul className="hc-chips light">{k.tech.map((t) => <li key={t}>{t}</li>)}</ul>
@@ -84,9 +86,11 @@ export default function CaseReel() {
               <button type="button" className="hc-x" onClick={close} aria-label="Close details">×</button>
               <p className="hc-case-client">{c.client}</p>
               <h3 id="hc-drawer-h">{c.title}</h3>
+              <p>{c.description}</p>
               {c.figures && <ul className="hc-figs">{c.figures.map((f) => <li key={f.label}><strong>{f.value}</strong><span>{f.label}</span></li>)}</ul>}
               <h4>Challenge</h4><p>{c.challenge}</p>
-              <h4>What we built</h4><p>{c.built}</p>
+              <h4>Solution</h4><p>{c.solution}</p>
+              <h4>Outcome</h4><p>{c.outcome}</p>
               <h4>Result</h4><p>{c.result}</p>
               <ul className="hc-chips light">{c.tech.map((t) => <li key={t}>{t}</li>)}</ul>
             </div>

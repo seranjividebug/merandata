@@ -108,7 +108,20 @@ export function Accelerators() {
         <Head2 id="hci-acc-h" eyebrow="Accelerators" title={ACCELERATORS.title} intro={ACCELERATORS.intro} />
         <ul className="hc-acc">
           {ACCELERATORS.items.map((a, i) => (
-            <li key={a.title} data-reveal><span className="hc-bignum sm" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span><h3>{a.title}</h3><p>{a.text}</p></li>
+            <li key={a.title} data-reveal>
+              <span className="hc-bignum sm" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+              <h3>{a.title}</h3>
+              <p>{a.description}</p>
+              <h4>Business challenge</h4>
+              <p>{a.challenge}</p>
+              <details className="hc-acc-more">
+                <summary>Solution, key features and benefits</summary>
+                <h4>Solution</h4><ul className="hc-ticks">{a.solution.map((x) => <li key={x}>{x}</li>)}</ul>
+                <h4>Built with</h4><ul className="hc-chips light">{a.builtWith.map((x) => <li key={x}>{x}</li>)}</ul>
+                <h4>Key features</h4><ul className="hc-ticks">{a.features.map((x) => <li key={x}>{x}</li>)}</ul>
+                <h4>Benefits</h4><ul className="hc-ticks">{a.benefits.map((x) => <li key={x}>{x}</li>)}</ul>
+              </details>
+            </li>
           ))}
         </ul>
       </div>

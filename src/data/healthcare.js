@@ -8,22 +8,16 @@
 //   DECK  = the two sales decks (only their reusable healthcare content; no prospect names)
 // Never add prospect names, client names or SightSpectrum company statistics here.
 
-/** Switches for two optional sections. Accelerators is still off: its final content has not arrived. */
-export const showAccelerators = false;
+/** Switches for two optional sections. Both are live: the Accelerators content is final (12 Dec 2026 content document). */
+export const showAccelerators = true;
 export const showProvenOutcomes = true;
 
 export const HC_PATH = "/industries/healthcare/";
 export const HC_INSIGHTS_PATH = "/solutions/hc-insights/";
 
+// Figures: the only numbers the pages show are those in the four Proven Outcomes cases below
+// (10 -> 1 databases, 305 GB, 2 sources, 10+ Power BI reports, 1 TB+, 19 / 15 / 4 reports). Nothing else is quoted.
 // ---------------------------------------------------------------------------------------------------------
-// Figures. Every number the pages show is listed here, so it can be checked before launch.
-// Figures are those of the FQHC case study.
-// ---------------------------------------------------------------------------------------------------------
-export const METRICS = {
-  sourceSystems: { value: "3", label: "integrated source systems" },
-  pharmacyLocations: { value: "10", label: "pharmacy locations consolidated" },
-  dataVolume: { value: "2 TB", label: "enterprise data integrated" },
-};
 
 // ---------------------------------------------------------------------------------------------------------
 // Photography (files in public/images/healthcare/, see CREDITS.md there). Sizes come from manifest.json.
@@ -87,38 +81,46 @@ export const TEASER = {
 };
 
 /**
- * Anonymised case cards. Client names are never shown. Behind `showProvenOutcomes`.
+ * Four real cases from the healthcare team's content document, described without client names.
+ * Each case: label, title, short description, challenge, solution, outcome, result, tech chips and headline figures.
+ * Behind `showProvenOutcomes`.
  */
 export const OUTCOMES = {
   title: "Proven outcomes",
-  intro: "Selected healthcare data and analytics work, described without client names.",
+  intro: "Real results from healthcare data integration, pharmacy consolidation and compliance reporting automation.",
   cases: [
-    { id: "fqhc-data-hub", client: "A Federally Qualified Health Center in the US", title: "Enterprise data hub",
-      challenge: "Clinical, pharmacy, dental, HR and finance data sat in separate systems, siloed by location, so leadership had no unified patient view.",
-      built: "An enterprise data hub on Microsoft BI technologies that integrates EMR, pharmacy, dental, HR and finance data, consolidates pharmacy data from multiple locations and enables self-service analytics through Power BI and Tabular Models.",
-      result: "A single, trusted source of enterprise data, unified patient and operational reporting, faster access to insights and automated regulatory reporting.",
-      tech: ["Microsoft BI", "Power BI", "Tabular Models"],
-      figures: [METRICS.sourceSystems, METRICS.pharmacyLocations, METRICS.dataVolume] },
-    { id: "hcp-360", client: "A US life-sciences company", title: "HCP 360 data platform",
-      challenge: "No unified 360-degree view of healthcare professionals; manual data gathering delayed insights and weakened targeting.",
-      built: "A multi-source platform that consolidates clinical, research, payment, social and geo-location data in a Snowflake warehouse, with scalable ETL pipelines on AWS and a nightly automated refresh.",
-      result: "Automated pipelines replace manual work, and a complete HCP profile is available in a single, daily-refreshed dashboard.",
-      tech: ["Snowflake", "AWS Glue", "AWS Lambda", "Amazon S3"] },
-    { id: "patient-journey", client: "A US healthcare provider", title: "Patient journey and cohort analytics",
-      challenge: "Customised Salesforce data had quality gaps and no consistent KPI definitions across teams, while patient-level privacy had to be kept.",
-      built: "Incremental ingestion into SQL Server, a dimensional warehouse and a governed Power BI semantic model with standard measures, filters and drill-downs.",
-      result: "One governed source for reporting, repeatable cohort analysis including 30, 60 and 90-day tracking, and self-service dashboards with controlled metrics.",
-      tech: ["Salesforce", "SQL Server", "Power BI"] },
-    { id: "ai-survey", client: "A US healthcare organisation", title: "AI-powered patient survey and pathology platform",
-      challenge: "Legacy questionnaires needed a modern web stack, and manual entry of complex pathology reports slowed everything down.",
-      built: "A metadata-driven survey engine with save-and-resume links, and serverless Google Cloud services that use OCR and Gemini to pre-fill questionnaires from uploaded pathology reports.",
-      result: "Less data entry for patients, a faster turnaround, a 10-year follow-up pipeline and research-ready data for longitudinal analysis.",
-      tech: ["React", "Google Cloud", "Gemini AI", "BigQuery"] },
-    { id: "legacy-migration", client: "A leading dental healthcare company", title: "Legacy data migration and transformation",
-      challenge: "A legacy system was costly to maintain and a risk for sensitive patient and supply-chain data.",
-      built: "A secure migration to an in-house platform with a new healthcare data model and Power BI reporting for leadership.",
-      result: "Lower maintenance cost, better data security and faster, data-driven decisions.",
-      tech: ["Power BI", "SQL Server"] },
+    { id: "pharmacy-consolidation", client: "For a Federally Qualified Health Center (FQHC)", title: "Pharmacy Database Integration and Consolidation",
+      description: "Replicated 305 GB of data from 10 SQL Server databases into a single centralised database, with an overnight incremental data load.",
+      challenge: "Pharmacy data was maintained across 10 SQL Server databases. Consolidated data access and reporting were complex, and a centralised data environment was required.",
+      solution: "Integrated data from the 10 source SQL Server databases into one centralised database, and built reports that consolidate data from all 10 sources into a single source of truth.",
+      outcome: "Pharmacy data is centralised in a single SQL Server database, with simpler data access and management and improved reporting and analysis.",
+      result: "One centralised source of truth for pharmacy data, and simpler downstream reporting and analysis.",
+      tech: ["SQL Server", "SSIS", "Power BI"],
+      figures: [{ value: "10", label: "source databases" }, { value: "1", label: "centralised database" }, { value: "305 GB", label: "of data replicated" }] },
+    { id: "healthcare-pharmacy-integration", client: "Data integration for an FQHC organisation", title: "Healthcare and Pharmacy Data Integration",
+      description: "Integrated data from Snowflake and SQL Server to create datasets used for analytics and reporting.",
+      challenge: "Healthcare and pharmacy data originated from multiple systems and sources. Separate datasets made unified reporting and analysis difficult, and a consolidated view of both was needed.",
+      solution: "Integrated healthcare and pharmacy data from multiple sources, using SQL-based extraction, transformation and consolidation to prepare integrated datasets for centralised reporting and analysis.",
+      outcome: "Healthcare and pharmacy data became easier to access, with a unified view across both domains and a stronger data foundation for cross-domain reporting and analytics.",
+      result: "An integrated healthcare and pharmacy data environment, with consolidated reporting and analysis across both.",
+      tech: ["SQL Server", "Snowflake", "SSIS / ETL", "Power BI"],
+      figures: [{ value: "2", label: "source domains" }, { value: "10+", label: "Power BI reports" }, { value: "1 TB+", label: "of data" }] },
+    { id: "340b-compliance", client: "Compliance reporting · FQHC organisation", title: "340B Compliance Reporting Automation",
+      description: "Automated recurring 340B compliance reports with stored procedures and SSIS workflows, replacing manual report preparation.",
+      challenge: "340B compliance required recurring reports on different reporting frequencies. Manual report preparation increased operational effort, and consistent, timely report generation was required.",
+      solution: "Automated 15 weekly and 4 daily 340B compliance reports, with SQL stored procedures for report data processing and SSIS workflows that automate report generation and delivery.",
+      outcome: "Standardised daily and weekly report generation, less repetitive manual reporting, and more consistent, efficient report processing.",
+      result: "19 automated 340B compliance reports: 15 weekly and 4 daily.",
+      tech: ["SQL Server", "SSIS", "Stored procedures", "Excel reporting"],
+      figures: [{ value: "19", label: "automated reports" }, { value: "15", label: "weekly reports" }, { value: "4", label: "daily reports" }] },
+    { id: "financial-reporting", client: "Financial reporting", title: "Healthcare Financial Reporting & Analytics",
+      description: "Consolidated healthcare financial information into a structured reporting environment, to improve financial visibility, simplify analysis and support informed business decisions.",
+      challenge: "Financial information was spread across different healthcare systems and data sources. Consolidating it for reporting and analysis took additional processing, and business users needed a consistent view of financial performance and trends.",
+      solution: "Integrated financial information from the relevant healthcare data sources, used SQL Server and SSIS to extract, transform and prepare financial datasets, and built Power BI dashboards that present them as interactive reports, organised for trend analysis and management reporting.",
+      outcome: "Better visibility of healthcare financial information, consolidated financial datasets for reporting and analysis, easier exploration of trends and performance indicators, and better access to information for management decisions.",
+      result: "A consolidated financial reporting foundation, with interactive financial analysis in Power BI and more consistent, accessible financial reporting.",
+      tech: ["SQL Server", "SSIS", "Financial data integration", "Power BI"],
+      figures: [{ value: "Consolidated", label: "financial reporting foundation" }] },
   ],
 };
 
@@ -198,17 +200,32 @@ export const OFFERINGS = {
   ],
 };
 
-/** DRAFT accelerators (flag off). Built from the dashboards and regulatory extracts shown in the decks. */
+/** HC Insights Accelerators: final content (12 Dec 2026 content document). No client figures here. */
 export const ACCELERATORS = {
   title: "HC Insights Accelerators",
-  intro: "Ready-made dashboard and reporting starting points that shorten the path to your first insights. Draft content: the final list is pending.",
+  intro: "Reusable, Meridanta-built components that simplify healthcare data integration, automate reporting, and accelerate analytics delivery.",
   items: [
-    { title: "Provider performance", text: "Provider productivity, performance and patient volumes." },
-    { title: "Patient and appointments", text: "Patient access and appointment utilisation." },
-    { title: "Pharmacy scripts and inventory", text: "Script activity and drug inventory across pharmacy locations." },
-    { title: "Vaccine tracking", text: "Vaccine activity and public-health reporting." },
-    { title: "Provider billing", text: "Charges, payments and encounters by provider and department." },
-    { title: "Regulatory extracts", text: "Automated 340B, FPAR, NACHC and COVID data extracts." },
+    { title: "Pharmacy Data Consolidation",
+      description: "Consolidate pharmacy data from multiple locations into one centralized source of truth.",
+      challenge: "Pharmacy data is spread across multiple locations and databases, making collective analysis, monitoring and consolidated reporting difficult.",
+      solution: ["Integrate data from multiple pharmacy databases into one centralized SQL Server database, using SQL and SSIS jobs.", "Use custom C# logic to parse patient notes that are stored in rich text format (RTF).", "Implement processing count tracking and error handling for reliable data integration."],
+      builtWith: ["SQL Server", "SSIS", "C#"],
+      features: ["Execute scheduled overnight jobs to fetch pharmacy data.", "Consolidate information from multiple pharmacy databases.", "Track data processing counts and integration status.", "Handle errors and identify failed data loads.", "Enable consolidated pharmacy analysis and 340B reporting."],
+      benefits: ["Better visibility across pharmacy locations.", "Centralized access to pharmacy information.", "Easier analysis and consolidated reporting.", "Reduced manual effort and time savings.", "Simplified audit preparation."] },
+    { title: "Healthcare & Pharmacy Integration",
+      description: "Connect clinical and pharmacy data for a unified view of patient care, prescriptions and dispensing.",
+      challenge: "Healthcare and pharmacy data sit in different systems, making it hard to integrate patient information, clinic prescriptions and dispensing records.",
+      solution: ["Integrate healthcare data and pharmacy data from different platforms into a centralized data environment, using SQL and SSIS.", "Replicate health data from the Snowflake platform into a SQL Server database for clinical and operational analysis.", "Map healthcare clinic prescriptions with pharmacy dispensing information.", "Enable connected reporting across patients, clinics and pharmacies."],
+      builtWith: ["SQL Server", "SSIS", "C#"],
+      features: ["Execute scheduled overnight data integration jobs.", "Fetch and consolidate healthcare and pharmacy information.", "Track processing counts and integration status.", "Implement error handling for data processing.", "Enable patient, clinic and pharmacy analytics and create mapping between pharmacy and health data."],
+      benefits: ["Connected view of clinical and pharmacy data.", "Better visibility into patient prescriptions and dispensing.", "Easier analysis across healthcare operations.", "Improved reporting and audit readiness.", "Reduced manual data reconciliation."] },
+    { title: "340B & Family Planning Compliance Reports",
+      description: "Automate the monthly Family Planning (FPAR) report and weekly 340B discounted drug reports, submission-ready.",
+      challenge: "Social history answers are stored as raw text macros, which are hard to use for reporting. Organizations must submit the Family Planning report to the state, and 340B discounted drug data for 15 manufacturers.",
+      solution: ["Extract and process social history information stored in text macros.", "Parse embedded question-and-answer data into structured information, using custom C# logic.", "Generate 340B discounted drug report information across all locations, using SQL and SSIS.", "Integrate the required data for regulatory and compliance reporting.", "Automatically generate formatted Excel reports based on reporting frequency.", "Deliver generated reports to users by email."],
+      builtWith: ["SQL Server", "SSIS", "C#"],
+      features: ["Automated extraction of text macro data.", "Parsing of social history questions and answers.", "Structured data preparation for compliance reporting.", "Automated generation of formatted Excel reports.", "Scheduled report generation and email delivery."],
+      benefits: ["Simplifies 340B and FPAR reporting.", "Reduces manual report preparation.", "Improves reporting consistency and accuracy.", "Supports regulatory and compliance requirements.", "Saves time and simplifies audit preparation."] },
   ],
 };
 

@@ -5,27 +5,26 @@ Sources: **DOCX** = HC insights Meridanta Content 1.docx · **FQHC** = US Health
 
 ## Final figures and open items
 
-Status flags in `src/data/healthcare.js`: `showProvenOutcomes = true` (live on both pages), `showAccelerators = false` (hidden).
+Status flags in `src/data/healthcare.js`: `showProvenOutcomes = true` and `showAccelerators = true` (both live on `/solutions/hc-insights/`; Proven outcomes is also on `/industries/healthcare/`).
 
-### Final (no longer open)
+Source of the new content: **HCI** = "HC insights Meridanta Content" (12 Dec 2026 content document from the healthcare team). It replaces the earlier FQHC case-study figures (10 pharmacy locations, 2 TB, 3 source systems), which are no longer used anywhere.
 
-| Item | Where it shows | Value | Source |
-|---|---|---|---|
-| Integrated source systems | Proven outcomes, case 1 | **3** | FQHC p2 |
-| Pharmacy locations consolidated | Proven outcomes, case 1 | **10** | FQHC p2 |
-| Data integrated | Proven outcomes, case 1 | **2 TB** | FQHC p2 |
+### Final figures (the only numbers shown in the cases)
 
-The FQHC case study is the source for these figures everywhere. Other figures in the decks (5 systems, 11 or 8 locations, 500 GB) are not used.
+| Case | Figures | Source |
+|---|---|---|
+| 01 Pharmacy Database Integration and Consolidation | 10 source databases to 1 centralised database; 305 GB replicated | HCI p12-14 |
+| 02 Healthcare and Pharmacy Data Integration | 2 source domains (healthcare and pharmacy); 10+ Power BI reports; 1 TB+ data | HCI p14-16 |
+| 03 340B Compliance Reporting Automation | 19 automated reports = 15 weekly + 4 daily | HCI p16-17 |
+| 04 Healthcare Financial Reporting & Analytics | none in the source; shown as the text "Consolidated financial reporting foundation" | HCI p18 |
 
-### Live: Proven outcomes (5 anonymised cases)
+The Accelerators section carries no database count or data size: the document asks for "10 SQL" and "305 GB" to be removed from accelerator 1. The only number there is "15 different manufacturers" (accelerator 3, HCI p10).
 
-Shown on `/industries/healthcare/` and `/solutions/hc-insights/`. Clients are described as "a Federally Qualified Health Center in the US", "a US life-sciences company", "a US healthcare provider" and "a leading dental healthcare company". Content comes from the FQHC case study and the case-study slides in DECK-A/B. The anonymised descriptions for cases 2 to 5 are our wording. Technology chips for the dental migration case are Power BI and SQL Server (DECK-A/B; one case-study slide says My SQL). `npm run verify` checks that all five cases are in the built HTML of both pages.
+### Live: Proven outcomes (4 cases) and Accelerators (3)
 
-### Hidden
+Clients are described only as "a Federally Qualified Health Center (FQHC)" or "an FQHC organisation". Case 03's one-line description is ours (the document leaves it blank), written from its Challenge and Solution. The section intro line is also ours (the document says "needs to add description").
 
-| Item | Status |
-|---|---|
-| Accelerators section | Off (`showAccelerators = false`). Draft built from the dashboards and regulatory extracts in the decks. Final content pending |
+Photos: pharmacy (01), data centre (02), team review (03), clinician with tablet (04). Overlays: only the data-hub overlay (01) and the multi-source overlay (02) are used. The cohort, survey and migration overlays described cohorts, a survey form and a legacy system, so they are not shown on cases 03 and 04.
 
 ### Still to confirm
 

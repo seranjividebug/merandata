@@ -107,5 +107,8 @@ function Migration({ rm }) {
   );
 }
 
-const MAP = { "fqhc-data-hub": Hub, "hcp-360": Hcp, "patient-journey": Journey, "ai-survey": Survey, "legacy-migration": Migration };
+// Only the data-hub and multi-source overlays fit the four current cases; the cohort, survey and migration overlays are kept
+// in this file but not shown, because their labels (cohorts, survey form, legacy system) do not describe the new cases.
+const MAP = { "pharmacy-consolidation": Hub, "healthcare-pharmacy-integration": Hcp };
+export const UNUSED_OVERLAYS = { Journey, Survey, Migration };
 export function CaseOverlay({ id, rm }) { const C = MAP[id]; return C ? <C rm={rm} /> : null; }
