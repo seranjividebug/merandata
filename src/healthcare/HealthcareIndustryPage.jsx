@@ -8,7 +8,8 @@ import { IMAGES } from "./images";
 import { commonMotion, useFitVars, useScrollMotion } from "./kit";
 import { problemMotion, snapMotion, story3dMotion } from "./motionStory";
 import DataStory3D from "./story3d/DataStory3D";
-import { CtaBand, Engagement, HcTeaser, IndustryHero, LeadersTabs, ProblemBand, ProvenOutcomes, Trust } from "./sections";
+import Leaders from "./leaders";
+import { CtaBand, Engagement, HcTeaser, IndustryHero, ProblemBand, ProvenOutcomes, Trust } from "./sections";
 import "./healthcare.css";
 
 export default function HealthcareIndustryPage() {
@@ -24,7 +25,7 @@ export default function HealthcareIndustryPage() {
       <IndustryHero />
       <ProblemBand />
       <DataStory3D />
-      <LeadersTabs />
+      <Leaders />
       <HcTeaser />
       {showProvenOutcomes && <ProvenOutcomes />}
       <Engagement />

@@ -114,19 +114,30 @@ export function Particles({ tk, count }) {
   return <points ref={pts} geometry={geometry} frustumCulled={false}><shaderMaterial ref={mat} vertexShader={particleVert} fragmentShader={particleFrag} uniforms={uniforms} transparent depthWrite={false} blending={THREE.AdditiveBlending} /></points>;
 }
 
-/* 02  the three streams (faint tubes) running into a gate */
+/* 02  three clean streams funnel through one gate ring, then run on as a single line */
+const GATE_Z = -0.9;
 function Streams({ tk }) {
-  const ring = useRef(); const ring2 = useRef();
-  const tubes = useMemo(() => [0, 1, 2].map((k) => {
-    const pts = []; for (let i = 0; i <= 60; i++) { const u = i / 60; const ang = k * 2.0944 + u * 8; const r = THREE.MathUtils.lerp(3.4, 0.5, Math.min(1, u * 2)); pts.push(new THREE.Vector3(Math.cos(ang) * r, Math.sin(ang) * r * 0.8, THREE.MathUtils.lerp(4.5, -4.5, u))); }
-    return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 90, 0.045, 8, false);
+  const ring = useRef(); const ring2 = useRef(); const dots = useRef([]);
+  const curves = useMemo(() => [0, 1, 2].map((k) => {
+    const pts = []; const a = k * 2.0944 + 0.5;
+    for (let i = 0; i <= 40; i++) {
+      const u = i / 40; const m = Math.min(1, u / 0.6); const r = 2.6 * (1 - m * m * (3 - 2 * m));
+      pts.push(new THREE.Vector3(Math.cos(a) * r, Math.sin(a) * r * 0.8, THREE.MathUtils.lerp(4.5, -4.5, u)));
+    }
+    return new THREE.CatmullRomCurve3(pts);
   }), []);
-  useFrame(({ clock }) => { ring.current.scale.setScalar(1 + Math.sin(clock.elapsedTime * 2) * 0.015); ring2.current.rotation.z = clock.elapsedTime * 0.3; });
+  const tubes = useMemo(() => curves.map((c) => new THREE.TubeGeometry(c, 80, 0.04, 8, false)), [curves]);
+  useFrame(({ clock }) => {
+    const t = clock.elapsedTime;
+    ring.current.scale.setScalar(1 + Math.sin(t * 2) * 0.015); ring2.current.rotation.z = t * 0.3;
+    dots.current.forEach((m, i) => { if (!m) return; m.position.copy(curves[i % 3].getPoint((t * 0.12 + Math.floor(i / 3) / 3) % 1)); });
+  });
   return (
     <>
-      {tubes.map((g, i) => <mesh key={i} geometry={g}><meshBasicMaterial color={tk.onDark} transparent opacity={0.6} blending={THREE.AdditiveBlending} depthWrite={false} /></mesh>)}
-      <mesh ref={ring} position={[0, 0, -4.4]}><torusGeometry args={[1.7, 0.06, 16, 96]} /><meshBasicMaterial color={glow(tk.onDark, 1.9)} toneMapped={false} /></mesh>
-      <mesh ref={ring2} position={[0, 0, -4.4]}><torusGeometry args={[2.2, 0.025, 8, 96]} /><meshBasicMaterial color={glow(tk.rose, 1.7)} transparent opacity={0.8} toneMapped={false} /></mesh>
+      {tubes.map((g, i) => <mesh key={i} geometry={g}><meshBasicMaterial color={tk.onDark} transparent opacity={0.5} blending={THREE.AdditiveBlending} depthWrite={false} /></mesh>)}
+      {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => <mesh key={i} ref={(el) => (dots.current[i] = el)}><sphereGeometry args={[0.1, 12, 12]} /><meshBasicMaterial color={glow(tk.onDark, 1.9)} toneMapped={false} /></mesh>)}
+      <mesh ref={ring} position={[0, 0, GATE_Z]}><torusGeometry args={[1.1, 0.06, 16, 96]} /><meshBasicMaterial color={glow(tk.onDark, 1.9)} toneMapped={false} /></mesh>
+      <mesh ref={ring2} position={[0, 0, GATE_Z]}><torusGeometry args={[1.5, 0.025, 8, 96]} /><meshBasicMaterial color={glow(tk.rose, 1.7)} transparent opacity={0.8} toneMapped={false} /></mesh>
     </>
   );
 }

@@ -1,9 +1,8 @@
 // Sections used on /industries/healthcare/ and (Proven outcomes, CTA) on /solutions/hc-insights/.
-import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import AnimatedButton from "../components/AnimatedButton";
 import { useSectionLink } from "../nav";
-import { CTA, ENGAGEMENT, HERO, HC_INSIGHTS_PATH, LEADERS, OUTCOMES, PROBLEM, STORY, TEASER, TRUST } from "../data/healthcare";
+import { CTA, ENGAGEMENT, HERO, HC_INSIGHTS_PATH, OUTCOMES, PROBLEM, STORY, TEASER, TRUST } from "../data/healthcare";
 import { CARD_VISUALS, HandoffNode } from "./problemVisuals";
 import { Photo } from "./kit";
 import CaseReel from "./caseReel";
@@ -12,7 +11,6 @@ import IconRail from "./iconRail";
 
 const PROBLEM_ICONS = ["systems", "sheet", "pins", "calendar"];
 import { IMAGES } from "./images";
-import { Dashboard } from "./visuals";
 import { HC } from "../data/healthcare";
 
 const Head2 = ({ id, eyebrow, title, intro, light }) => (
@@ -72,41 +70,6 @@ export function ProblemBand() {
               <p>{PROBLEM.handoff}</p>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* 4 WHAT LEADERS SEE */
-export function LeadersTabs() {
-  const [on, setOn] = useState(0);
-  const refs = useRef([]);
-  const onKey = (e) => {
-    const n = LEADERS.tabs.length;
-    const next = e.key === "ArrowRight" ? (on + 1) % n : e.key === "ArrowLeft" ? (on + n - 1) % n : e.key === "Home" ? 0 : e.key === "End" ? n - 1 : null;
-    if (next === null) return;
-    e.preventDefault(); setOn(next); refs.current[next]?.focus();
-  };
-  return (
-    <section className="hc-light" aria-labelledby="hc-leaders-h">
-      <div className="wrap">
-        <Head2 id="hc-leaders-h" eyebrow="Dashboards" title={LEADERS.title} intro={LEADERS.intro} />
-        <div className="hc-tablist" role="tablist" aria-label="Performance views" onKeyDown={onKey}>
-          {LEADERS.tabs.map((t, i) => (
-            <button key={t.id} ref={(el) => { refs.current[i] = el; }} role="tab" id={"tab-" + t.id} aria-selected={on === i} aria-controls={"panel-" + t.id} tabIndex={on === i ? 0 : -1} onClick={() => setOn(i)}>{t.label}</button>
-          ))}
-        </div>
-        <div className="hc-panels">
-          {LEADERS.tabs.map((t, i) => (
-            <div key={t.id} role="tabpanel" id={"panel-" + t.id} aria-labelledby={"tab-" + t.id} className={"hc-panel" + (on === i ? " is-on" : "")} tabIndex={on === i ? 0 : -1}>
-              <div className="hc-panel-copy">
-                <h3>{t.title}</h3>
-                <ul className="hc-ticks">{t.bullets.map((b) => <li key={b}>{b}</li>)}</ul>
-              </div>
-              <figure className="hc-panel-viz"><Dashboard kind={t.id} /><figcaption>{LEADERS.note}</figcaption></figure>
-            </div>
-          ))}
         </div>
       </div>
     </section>

@@ -126,7 +126,7 @@ export const ENGAGEMENT = {
   title: "How we work together",
   intro: "Four ways to start, from a clear plan to an extended team.",
   models: [
-    { n: "01", title: "Assessment & Roadmap", time: "6 to 8 weeks", text: "Identify the right solution and build a clear, value-driven plan: current-state and data assessment, baseline KPIs, proposed architecture and a business case." },
+    { n: "01", title: "Assessment & Roadmap", time: "2 to 3 weeks", text: "Identify the right solution and build a clear, value-driven plan: current-state and data assessment, baseline KPIs, proposed architecture and a business case." },
     { n: "02", title: "Outcome-linked Proof of Concept", time: "8 to 12 weeks", text: "Validate the solution on one defined business use case, against an agreed baseline, before committing to a larger deployment." },
     { n: "03", title: "Use-case Implementation", time: "Phased, as agreed", text: "Deploy a production-ready solution for a clearly defined business need, with ongoing support and enhancement." },
     { n: "04", title: "Augment your Data & AI Team", time: "Flexible", text: "Extend your team with healthcare analytics talent to accelerate delivery and advance your data and AI initiatives." },
@@ -218,6 +218,6 @@ export const HC_CTA = { title: "See HC Insights on your own data", text: "Tell u
 // Short factual summaries for llms.txt, llms-full.txt and the Service JSON-LD.
 // ---------------------------------------------------------------------------------------------------------
 export const SUMMARIES = {
-  industry: "Meridanta helps healthcare providers, payers and pharma bring clinical, pharmacy and financial data into one trusted view, from a data hub and semantic model to executive dashboards and automated regulatory reporting. Engagement models: assessment and roadmap (6 to 8 weeks), outcome-linked proof of concept (8 to 12 weeks), use-case implementation and team augmentation.",
+  industry: "Meridanta helps healthcare providers, payers and pharma bring clinical, pharmacy and financial data into one trusted view, from a data hub and semantic model to executive dashboards and automated regulatory reporting. Engagement models: assessment and roadmap (2 to 3 weeks), outcome-linked proof of concept (8 to 12 weeks), use-case implementation and team augmentation.",
   hcInsights: HC.text,
 };
