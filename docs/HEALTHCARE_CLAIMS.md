@@ -33,7 +33,7 @@ Shown on `/industries/healthcare/` and `/solutions/hc-insights/`. Clients are de
 |---|---|---|---|---|
 | 1 | "Athena Health" in the HC Insights delivery stages | `/solutions/hc-insights/` (stages 1 and 2) | It is in the approved DOCX, word for word. It is a third-party product, not a prospect, but you may prefer "your EHR" | Kept as in DOCX |
 | 2 | Trust statements | Industry page, "Built for sensitive data" | Deck-A says "HIPAA Compliance & Data Security" and "role-based access". We wrote "HIPAA-aware delivery" (not "compliant"), because no certification is documented | Wording to approve |
-| 3 | Engagement timelines | Industry page | DECK-A/B "How we can work together": 6-8 weeks, 8-12 weeks, "as agreed (typically phased)". Fourth model has no timeline in the source ("Flexible" is our word) | Check |
+| 3 | Engagement timelines | Industry page | DECK-A/B "How we can work together": updated by the client: 2-3 weeks (assessment), 3-4 weeks (proof of concept), "as agreed (typically phased)". Fourth model has no timeline in the source ("Flexible" is our word) | Check |
 | 4 | Photo credits and alt text | `public/images/healthcare/` | Picked from Unsplash and Pexels; alt text written by us | Check |
 
 ## Claims on `/industries/healthcare/` (visible)
