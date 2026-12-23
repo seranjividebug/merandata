@@ -34,9 +34,9 @@ export const IMG_DIR = "/images/healthcare/";
 // PAGE 1: /industries/healthcare/
 // ---------------------------------------------------------------------------------------------------------
 export const HERO = {
-  label: "HEALTHCARE",
-  h1: "Better healthcare decisions start with connected data",
-  sub: "AI, data and analytics for providers, payers and pharma: clinical, pharmacy and financial data in one trusted view.",
+  label: "HC INSIGHTS – HEALTHCARE DATA & ANALYTICS",
+  h1: "HC Insights: Unified Healthcare Data, Analytics and Intelligence Platform",
+  sub: "HC Insights brings clinical, pharmacy and financial data together into a unified platform. Meridanta's healthcare analytics solution helps organizations improve data visibility, streamline reporting, and make informed decisions through interactive dashboards and actionable insights.",
 };
 
 /** FQHC current-state slide, written generically. */
